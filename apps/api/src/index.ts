@@ -3,6 +3,7 @@ import cors from 'cors';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
+import { errorMiddleware } from './middleware/error.js';
 import authRoutes from './routes/auth.js';
 import productRoutes from './routes/products.js';
 import saleRoutes from './routes/sales.js';
@@ -22,7 +23,7 @@ app.use(express.json());
 
 // Rate limiting
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 100,
 });
 app.use('/api/', limiter);
@@ -38,6 +39,9 @@ app.use('/api/ai', aiRoutes);
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Error handling middleware (must be last)
+app.use(errorMiddleware);
 
 app.listen(PORT, () => {
   console.log(`🚀 StockSenseAI API running on port ${PORT}`);
