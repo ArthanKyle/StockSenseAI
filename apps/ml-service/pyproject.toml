@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W"]
+exclude = ["__pycache__", ".venv", "venv"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "--tb=short -v"
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "venv/*", "__pycache__/*"]
+
+[tool.coverage.report]
+# Coverage threshold enforced only when --cov flag is used
+fail_under = 70
+precision = 2
