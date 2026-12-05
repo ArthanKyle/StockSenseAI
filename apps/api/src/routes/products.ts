@@ -14,21 +14,21 @@ const productSchema = z.object({
   currentStock: z.number().int().min(0),
   lowStockThreshold: z.number().int().min(0),
   unitPrice: z.number().positive(),
-  costPrice: z.number().positive()
+  costPrice: z.number().positive(),
 });
 
 router.get('/', async (req: AuthRequest, res) => {
   try {
     const cacheKey = `products:${req.user!.businessId}`;
     const cached = await redisClient.get(cacheKey);
-    
+
     if (cached) {
       return res.json(JSON.parse(cached));
     }
 
     const products = await prisma.product.findMany({
       where: { businessId: req.user!.businessId },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
     });
 
     await redisClient.setEx(cacheKey, 300, JSON.stringify(products));
@@ -41,9 +41,9 @@ router.get('/', async (req: AuthRequest, res) => {
 router.post('/', async (req: AuthRequest, res) => {
   try {
     const data = productSchema.parse(req.body);
-    
+
     const product = await prisma.product.create({
-      data: { ...data, businessId: req.user!.businessId }
+      data: { ...data, businessId: req.user!.businessId },
     });
 
     await redisClient.del(`products:${req.user!.businessId}`);
@@ -56,10 +56,10 @@ router.post('/', async (req: AuthRequest, res) => {
 router.put('/:id', async (req: AuthRequest, res) => {
   try {
     const data = productSchema.partial().parse(req.body);
-    
+
     const product = await prisma.product.updateMany({
       where: { id: req.params.id, businessId: req.user!.businessId },
-      data
+      data,
     });
 
     await redisClient.del(`products:${req.user!.businessId}`);
@@ -72,7 +72,7 @@ router.put('/:id', async (req: AuthRequest, res) => {
 router.delete('/:id', async (req: AuthRequest, res) => {
   try {
     await prisma.product.deleteMany({
-      where: { id: req.params.id, businessId: req.user!.businessId }
+      where: { id: req.params.id, businessId: req.user!.businessId },
     });
 
     await redisClient.del(`products:${req.user!.businessId}`);

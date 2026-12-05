@@ -5,6 +5,7 @@ All notable changes to StockSenseAI will be documented in this file.
 ## [1.0.0] - 2024-29-03
 
 ### Added
+
 - Initial release
 - Multi-tenant inventory management system
 - User authentication with JWT
@@ -21,6 +22,7 @@ All notable changes to StockSenseAI will be documented in this file.
 - Comprehensive documentation
 
 ### Features
+
 - Role-based access control (Owner, Manager, Staff)
 - Real-time inventory tracking
 - Automated low stock alerts
@@ -31,6 +33,7 @@ All notable changes to StockSenseAI will be documented in this file.
 - Product management interface
 
 ### Technical
+
 - Express.js REST API
 - React + Vite frontend
 - Python FastAPI ML service
@@ -42,6 +45,7 @@ All notable changes to StockSenseAI will be documented in this file.
 ## [Unreleased]
 
 ### Planned
+
 - Web scraping for competitor pricing
 - Advanced ML models (Prophet, LSTM)
 - Real-time WebSocket updates

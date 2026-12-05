@@ -9,9 +9,11 @@ export default function Dashboard() {
   const [stats, setStats] = useState<any>(null);
 
   useEffect(() => {
-    axios.get('/api/dashboard/stats', {
-      headers: { Authorization: `Bearer ${token}` }
-    }).then(res => setStats(res.data));
+    axios
+      .get('/api/dashboard/stats', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => setStats(res.data));
   }, [token]);
 
   if (!stats) return <div className="loading-container">Loading dashboard...</div>;
@@ -19,8 +21,18 @@ export default function Dashboard() {
   const cards = [
     { icon: Package, label: 'Total Products', value: stats.totalProducts, color: '#3b82f6' },
     { icon: AlertTriangle, label: 'Low Stock Items', value: stats.lowStockCount, color: '#ef4444' },
-    { icon: DollarSign, label: 'Total Revenue', value: `$${stats.totalRevenue.toFixed(2)}`, color: '#10b981' },
-    { icon: TrendingUp, label: 'Recent Sales', value: stats.recentSalesData.length, color: '#8b5cf6' }
+    {
+      icon: DollarSign,
+      label: 'Total Revenue',
+      value: `$${stats.totalRevenue.toFixed(2)}`,
+      color: '#10b981',
+    },
+    {
+      icon: TrendingUp,
+      label: 'Recent Sales',
+      value: stats.recentSalesData.length,
+      color: '#8b5cf6',
+    },
   ];
 
   return (
@@ -31,7 +43,7 @@ export default function Dashboard() {
       </div>
 
       <div className="stats-grid">
-        {cards.map(card => (
+        {cards.map((card) => (
           <div key={card.label} className="stat-card">
             <div className="stat-card-content">
               <div className="stat-info">
@@ -49,15 +61,9 @@ export default function Dashboard() {
       <div className="actions-card">
         <h2 className="actions-title">Quick Actions</h2>
         <div className="actions-buttons">
-          <button className="action-button action-button-primary">
-            Add Product
-          </button>
-          <button className="action-button action-button-success">
-            Record Sale
-          </button>
-          <button className="action-button action-button-purple">
-            View Forecasts
-          </button>
+          <button className="action-button action-button-primary">Add Product</button>
+          <button className="action-button action-button-success">Record Sale</button>
+          <button className="action-button action-button-purple">View Forecasts</button>
         </div>
       </div>
     </div>

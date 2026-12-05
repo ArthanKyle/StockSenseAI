@@ -54,42 +54,52 @@ npm install
 Open 4 terminal windows:
 
 ### Terminal 1: Backend API
+
 ```bash
 cd apps/api
 npm run dev
 ```
+
 Runs on http://localhost:5000
 
 ### Terminal 2: ML Service
+
 ```bash
 cd apps/ml-service
 uvicorn main:app --reload --port 8000
 ```
+
 Runs on http://localhost:8000
 
 ### Terminal 3: Frontend
+
 ```bash
 cd apps/dashboard
 npm run dev
 ```
+
 Runs on http://localhost:5173
 
 ### Terminal 4: Worker (Background Jobs)
+
 ```bash
 cd apps/api
 npm run worker
 ```
 
 ### Terminal 5 (Optional): Mastra Dev Server
+
 ```bash
 # From root directory
 npm run dev
 ```
+
 Runs on http://localhost:4111
 
 ## Environment Variables
 
 ### apps/api/.env
+
 ```
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/inventory"
 REDIS_URL="redis://localhost:6379"
@@ -101,6 +111,7 @@ ML_SERVICE_URL="http://localhost:8000"
 ```
 
 ### Root .env (for Mastra)
+
 ```
 OPENAI_API_KEY=your-openai-api-key
 ```
@@ -108,19 +119,23 @@ OPENAI_API_KEY=your-openai-api-key
 ## Database Management
 
 ### View Database
+
 ```bash
 cd apps/api
 npx prisma studio
 ```
+
 Opens Prisma Studio on http://localhost:5555
 
 ### Reset Database
+
 ```bash
 cd apps/api
 npx prisma migrate reset
 ```
 
 ### Create New Migration
+
 ```bash
 cd apps/api
 npx prisma migrate dev --name your_migration_name
@@ -153,6 +168,7 @@ ML Service (Python/FastAPI)
 ## Troubleshooting
 
 ### Port Already in Use
+
 ```bash
 # Find process using port
 lsof -i :5000
@@ -161,6 +177,7 @@ kill -9 <PID>
 ```
 
 ### Database Connection Issues
+
 ```bash
 # Check if PostgreSQL is running
 docker ps
@@ -169,6 +186,7 @@ docker compose restart
 ```
 
 ### Redis Connection Issues
+
 ```bash
 # Check Redis
 docker exec -it stocksense-redis redis-cli ping
@@ -187,6 +205,7 @@ docker exec -it stocksense-redis redis-cli ping
 ## Production Deployment
 
 For production:
+
 1. Use managed PostgreSQL (AWS RDS, Supabase, etc.)
 2. Use managed Redis (AWS ElastiCache, Upstash, etc.)
 3. Set strong JWT_SECRET

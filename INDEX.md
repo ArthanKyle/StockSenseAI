@@ -130,19 +130,20 @@ uvicorn main:app --reload --port 8000
 
 ### URLs
 
-| Service | URL | Description |
-|---------|-----|-------------|
-| Frontend | http://localhost:5173 | React dashboard |
-| API | http://localhost:5000 | Express backend |
-| ML Service | http://localhost:8000 | Python forecasting |
-| Mastra | http://localhost:4111 | AI agent |
-| Prisma Studio | http://localhost:5555 | Database viewer |
-| PostgreSQL | localhost:5432 | Database |
-| Redis | localhost:6379 | Cache |
+| Service       | URL                   | Description        |
+| ------------- | --------------------- | ------------------ |
+| Frontend      | http://localhost:5173 | React dashboard    |
+| API           | http://localhost:5000 | Express backend    |
+| ML Service    | http://localhost:8000 | Python forecasting |
+| Mastra        | http://localhost:4111 | AI agent           |
+| Prisma Studio | http://localhost:5555 | Database viewer    |
+| PostgreSQL    | localhost:5432        | Database           |
+| Redis         | localhost:6379        | Cache              |
 
 ### Environment Variables
 
 **apps/api/.env**
+
 ```env
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/inventory"
 REDIS_URL="redis://localhost:6379"
@@ -153,6 +154,7 @@ ML_SERVICE_URL="http://localhost:8000"
 ```
 
 **Root .env**
+
 ```env
 OPENAI_API_KEY="your-openai-key"
 ```
@@ -188,36 +190,42 @@ OPENAI_API_KEY="your-openai-key"
 ## 🔍 Feature Documentation
 
 ### Authentication
+
 - JWT-based authentication
 - Role-based access control (Owner, Manager, Staff)
 - Password hashing with bcrypt
 - See: [API.md](./API.md#authentication)
 
 ### Products
+
 - CRUD operations
 - Stock tracking
 - Low stock thresholds
 - See: [API.md](./API.md#products)
 
 ### Sales
+
 - Transaction recording
 - Automatic stock updates
 - Inventory logging
 - See: [API.md](./API.md#sales)
 
 ### Alerts
+
 - Low stock alerts
 - Slow-moving product detection
 - Automated generation
 - See: [API.md](./API.md#alerts)
 
 ### Forecasting
+
 - 7-day demand prediction
 - Moving average algorithm
 - Confidence scoring
 - See: [ARCHITECTURE.md](./ARCHITECTURE.md#ml-service)
 
 ### AI Agent
+
 - Natural language queries
 - Inventory analysis
 - Recommendations
@@ -234,6 +242,7 @@ OPENAI_API_KEY="your-openai-key"
 ## 📊 Tech Stack Reference
 
 ### Frontend
+
 - React 19
 - TypeScript 6
 - Vite 6
@@ -241,6 +250,7 @@ OPENAI_API_KEY="your-openai-key"
 - Lucide React
 
 ### Backend
+
 - Node.js 22+
 - Express 4
 - TypeScript 6
@@ -249,32 +259,38 @@ OPENAI_API_KEY="your-openai-key"
 - Redis 7
 
 ### ML
+
 - Python 3.9+
 - FastAPI
 - NumPy
 
 ### AI
+
 - Mastra
 - OpenAI GPT-4
 
 ### Infrastructure
+
 - Docker
 - Docker Compose
 
 ## 🆘 Getting Help
 
 ### Documentation Issues
+
 - Check this index
 - Search in relevant doc files
 - Check troubleshooting sections
 
 ### Code Issues
+
 - Check logs in terminals
 - Verify environment variables
 - Check Docker containers
 - Review [SETUP.md](./SETUP.md)
 
 ### Feature Requests
+
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Open an issue
 - Submit a PR
@@ -282,6 +298,7 @@ OPENAI_API_KEY="your-openai-key"
 ## 📝 Documentation Standards
 
 All documentation follows:
+
 - Clear headings
 - Code examples
 - Step-by-step instructions

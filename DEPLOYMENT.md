@@ -3,6 +3,7 @@
 ## Production Checklist
 
 ### Security
+
 - [ ] Change JWT_SECRET to a strong random value
 - [ ] Use environment variables for all secrets
 - [ ] Enable HTTPS/SSL
@@ -13,6 +14,7 @@
 - [ ] Set up firewall rules
 
 ### Database
+
 - [ ] Use managed PostgreSQL (AWS RDS, Supabase, Neon, etc.)
 - [ ] Set up automated backups
 - [ ] Configure connection pooling
@@ -20,12 +22,14 @@
 - [ ] Set up monitoring
 
 ### Redis
+
 - [ ] Use managed Redis (AWS ElastiCache, Upstash, Redis Cloud)
 - [ ] Configure persistence
 - [ ] Set up monitoring
 - [ ] Configure memory limits
 
 ### Application
+
 - [ ] Build frontend for production
 - [ ] Optimize bundle size
 - [ ] Enable compression
@@ -39,6 +43,7 @@
 ### Option 1: Vercel + Railway
 
 #### Frontend (Vercel)
+
 ```bash
 cd apps/dashboard
 npm run build
@@ -47,6 +52,7 @@ vercel --prod
 ```
 
 #### Backend (Railway)
+
 1. Create new project on Railway
 2. Add PostgreSQL and Redis services
 3. Deploy API service
@@ -56,6 +62,7 @@ vercel --prod
 ### Option 2: AWS
 
 #### Architecture
+
 ```
 CloudFront (CDN)
     ↓
@@ -71,6 +78,7 @@ ElastiCache Redis
 ```
 
 #### Steps
+
 1. Build and push Docker images to ECR
 2. Set up RDS PostgreSQL
 3. Set up ElastiCache Redis
@@ -82,6 +90,7 @@ ElastiCache Redis
 ### Option 3: DigitalOcean
 
 #### Using App Platform
+
 1. Connect GitHub repository
 2. Configure build settings
 3. Add PostgreSQL and Redis managed databases
@@ -91,6 +100,7 @@ ElastiCache Redis
 ### Option 4: Docker Compose (VPS)
 
 #### docker-compose.prod.yml
+
 ```yaml
 version: '3.8'
 
@@ -134,7 +144,7 @@ services:
   frontend:
     build: ./apps/dashboard
     ports:
-      - "80:80"
+      - '80:80'
     restart: always
 
 volumes:
@@ -142,6 +152,7 @@ volumes:
 ```
 
 Deploy:
+
 ```bash
 docker compose -f docker-compose.prod.yml up -d
 ```
@@ -149,6 +160,7 @@ docker compose -f docker-compose.prod.yml up -d
 ## Environment Variables
 
 ### Production API (.env)
+
 ```bash
 DATABASE_URL="postgresql://user:pass@host:5432/db"
 REDIS_URL="redis://host:6379"
@@ -161,6 +173,7 @@ CORS_ORIGIN="https://your-frontend-url.com"
 ```
 
 ### Production Frontend (.env)
+
 ```bash
 VITE_API_URL="https://api.your-domain.com"
 ```
@@ -168,6 +181,7 @@ VITE_API_URL="https://api.your-domain.com"
 ## Database Migrations
 
 Run migrations in production:
+
 ```bash
 cd apps/api
 npx prisma migrate deploy
@@ -176,10 +190,12 @@ npx prisma migrate deploy
 ## Monitoring
 
 ### Health Checks
+
 - API: `GET /health`
 - ML Service: `GET /health`
 
 ### Metrics to Monitor
+
 - API response times
 - Database connection pool
 - Redis hit rate
@@ -188,39 +204,46 @@ npx prisma migrate deploy
 - Disk space
 
 ### Logging
+
 Use structured logging:
+
 ```typescript
 logger.info('Sale created', {
   saleId: sale.id,
   amount: sale.totalAmount,
-  businessId: business.id
+  businessId: business.id,
 });
 ```
 
 ## Backup Strategy
 
 ### Database
+
 - Automated daily backups
 - Point-in-time recovery enabled
 - Test restore procedures monthly
 
 ### Redis
+
 - RDB snapshots every 6 hours
 - AOF persistence enabled
 
 ## Scaling
 
 ### Horizontal Scaling
+
 - Run multiple API instances behind load balancer
 - Use Redis for session storage
 - Ensure stateless API design
 
 ### Database Scaling
+
 - Read replicas for analytics
 - Connection pooling (PgBouncer)
 - Query optimization
 
 ### Caching Strategy
+
 - Cache frequently accessed data
 - Set appropriate TTLs
 - Implement cache warming
@@ -239,6 +262,7 @@ logger.info('Sale created', {
 ## CI/CD Pipeline
 
 ### GitHub Actions Example
+
 ```yaml
 name: Deploy
 
@@ -273,6 +297,7 @@ jobs:
 ## Support
 
 For deployment issues, check:
+
 1. Application logs
 2. Database logs
 3. Redis logs

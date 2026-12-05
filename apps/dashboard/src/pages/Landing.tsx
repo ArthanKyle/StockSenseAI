@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 import {
   Brain,
   TrendingUp,
@@ -10,8 +10,8 @@ import {
   ArrowRight,
   DollarSign,
   Target,
-  Clock
-} from "lucide-react";
+  Clock,
+} from 'lucide-react';
 import '../styles/Landing.css';
 
 export function Landing() {
@@ -49,13 +49,12 @@ export function Landing() {
                 AI-Powered Inventory Management
               </div>
               <h1 className="landing-hero-title">
-                Stop Losing Money on Poor{" "}
-                <span className="landing-gradient-text">
-                  Inventory Decisions
-                </span>
+                Stop Losing Money on Poor{' '}
+                <span className="landing-gradient-text">Inventory Decisions</span>
               </h1>
               <p className="landing-hero-description">
-                StockSenseAI uses advanced machine learning to predict demand, recommend optimal restocking, and detect slow-moving items—helping small businesses maximize profits.
+                StockSenseAI uses advanced machine learning to predict demand, recommend optimal
+                restocking, and detect slow-moving items—helping small businesses maximize profits.
               </p>
               <div className="landing-cta-buttons">
                 <Link to="/register">
@@ -65,9 +64,7 @@ export function Landing() {
                   </button>
                 </Link>
                 <Link to="/dashboard">
-                  <button className="btn btn-outline btn-lg btn-full">
-                    View Demo Dashboard
-                  </button>
+                  <button className="btn btn-outline btn-lg btn-full">View Demo Dashboard</button>
                 </Link>
               </div>
               <div className="landing-trust-indicators">
@@ -121,11 +118,10 @@ export function Landing() {
               <AlertCircle />
               The Problem
             </div>
-            <h2 className="landing-section-title">
-              Small Businesses Lose Money Daily
-            </h2>
+            <h2 className="landing-section-title">Small Businesses Lose Money Daily</h2>
             <p className="landing-section-description">
-              Poor inventory management costs SMEs thousands in lost revenue, wasted stock, and missed opportunities.
+              Poor inventory management costs SMEs thousands in lost revenue, wasted stock, and
+              missed opportunities.
             </p>
           </div>
           <div className="landing-cards-grid">
@@ -168,11 +164,10 @@ export function Landing() {
               <Sparkles />
               Our Solution
             </div>
-            <h2 className="landing-section-title">
-              AI-Powered Intelligence for Your Inventory
-            </h2>
+            <h2 className="landing-section-title">AI-Powered Intelligence for Your Inventory</h2>
             <p className="landing-section-description">
-              Make smarter decisions with machine learning that predicts, recommends, and optimizes your stock.
+              Make smarter decisions with machine learning that predicts, recommends, and optimizes
+              your stock.
             </p>
           </div>
           <div className="landing-cards-grid">
@@ -182,7 +177,8 @@ export function Landing() {
               </div>
               <h3 className="landing-card-title">Predict Demand</h3>
               <p className="landing-card-text">
-                Advanced time-series forecasting analyzes patterns to predict future demand with high accuracy.
+                Advanced time-series forecasting analyzes patterns to predict future demand with
+                high accuracy.
               </p>
               <ul className="landing-feature-list">
                 <li className="landing-feature-item">
@@ -201,7 +197,8 @@ export function Landing() {
               </div>
               <h3 className="landing-card-title">Smart Restocking</h3>
               <p className="landing-card-text">
-                Get AI-powered recommendations on when and how much to reorder, optimized for your business.
+                Get AI-powered recommendations on when and how much to reorder, optimized for your
+                business.
               </p>
               <ul className="landing-feature-list">
                 <li className="landing-feature-item">
@@ -241,12 +238,8 @@ export function Landing() {
       <section className="landing-impact">
         <div className="landing-container">
           <div className="landing-section-header">
-            <h2 className="landing-section-title">
-              Direct Financial Impact for SMEs
-            </h2>
-            <p className="landing-section-description">
-              See real results from day one
-            </p>
+            <h2 className="landing-section-title">Direct Financial Impact for SMEs</h2>
+            <p className="landing-section-description">See real results from day one</p>
           </div>
           <div className="landing-metrics-grid">
             <div className="landing-metric">
@@ -272,9 +265,7 @@ export function Landing() {
       {/* CTA Section */}
       <section className="landing-cta">
         <div className="landing-cta-content">
-          <h2 className="landing-cta-title">
-            Ready to Transform Your Inventory?
-          </h2>
+          <h2 className="landing-cta-title">Ready to Transform Your Inventory?</h2>
           <p className="landing-cta-description">
             Join hundreds of SMEs making smarter inventory decisions with AI.
           </p>
@@ -286,9 +277,7 @@ export function Landing() {
               </button>
             </Link>
             <Link to="/login">
-              <button className="btn btn-outline btn-lg btn-full">
-                Sign In
-              </button>
+              <button className="btn btn-outline btn-lg btn-full">Sign In</button>
             </Link>
           </div>
         </div>
@@ -303,9 +292,7 @@ export function Landing() {
             </div>
             <span className="landing-logo-text">StockSenseAI</span>
           </Link>
-          <p className="landing-footer-text">
-            © 2026 StockSenseAI. All rights reserved.
-          </p>
+          <p className="landing-footer-text">© 2026 StockSenseAI. All rights reserved.</p>
         </div>
       </footer>
     </div>

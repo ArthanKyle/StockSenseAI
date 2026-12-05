@@ -1,33 +1,31 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import axios from 'axios';
-import { Brain, Mail, Lock, AlertCircle } from "lucide-react";
+import apiClient from '../lib/api-client';
+import { Brain, Mail, Lock, AlertCircle } from 'lucide-react';
 import '../styles/Login.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export default function Login() {
   const navigate = useNavigate();
-  const setAuth = useAuthStore(state => state.setAuth);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setLoading(true);
 
     try {
-      const { data } = await axios.post(`${API_URL}/api/auth/login`, {
+      const { data } = await apiClient.post('/api/auth/login', {
         email,
-        password
+        password,
       });
-      
+
       setAuth(data.token, data.user);
-      navigate("/dashboard");
+      navigate('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.error || 'Login failed. Please check your credentials.');
     } finally {
@@ -53,9 +51,11 @@ export default function Login() {
         <div className="login-card">
           <div className="login-card-header">
             <h2 className="login-card-title">Sign In</h2>
-            <p className="login-card-description">Enter your credentials to access your dashboard</p>
+            <p className="login-card-description">
+              Enter your credentials to access your dashboard
+            </p>
           </div>
-          
+
           <div className="login-card-content">
             <form onSubmit={handleSubmit} className="login-form">
               {error && (
@@ -66,7 +66,9 @@ export default function Login() {
               )}
 
               <div className="login-field">
-                <label htmlFor="email" className="login-label">Email Address</label>
+                <label htmlFor="email" className="login-label">
+                  Email Address
+                </label>
                 <div className="login-input-wrapper">
                   <Mail className="login-input-icon" />
                   <input
@@ -83,7 +85,9 @@ export default function Login() {
 
               <div className="login-field">
                 <div className="login-field-header">
-                  <label htmlFor="password" className="login-label">Password</label>
+                  <label htmlFor="password" className="login-label">
+                    Password
+                  </label>
                   <button type="button" className="login-forgot-link">
                     Forgot password?
                   </button>
@@ -103,7 +107,7 @@ export default function Login() {
               </div>
 
               <button type="submit" className="login-submit-btn" disabled={loading}>
-                {loading ? "Signing in..." : "Sign In"}
+                {loading ? 'Signing in...' : 'Sign In'}
               </button>
 
               <div className="login-divider">

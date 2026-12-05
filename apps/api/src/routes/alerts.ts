@@ -10,7 +10,7 @@ router.get('/', async (req: AuthRequest, res) => {
   try {
     const cacheKey = `alerts:${req.user!.businessId}`;
     const cached = await redisClient.get(cacheKey);
-    
+
     if (cached) {
       return res.json(JSON.parse(cached));
     }
@@ -18,7 +18,7 @@ router.get('/', async (req: AuthRequest, res) => {
     const alerts = await prisma.alert.findMany({
       where: { businessId: req.user!.businessId },
       orderBy: { createdAt: 'desc' },
-      take: 100
+      take: 100,
     });
 
     await redisClient.setEx(cacheKey, 60, JSON.stringify(alerts));
@@ -32,7 +32,7 @@ router.patch('/:id/read', async (req: AuthRequest, res) => {
   try {
     await prisma.alert.updateMany({
       where: { id: req.params.id, businessId: req.user!.businessId },
-      data: { isRead: true }
+      data: { isRead: true },
     });
 
     await redisClient.del(`alerts:${req.user!.businessId}`);

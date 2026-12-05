@@ -10,23 +10,23 @@ A task is **not complete** until passing tests exist for the new or changed beha
 
 ## Test Stacks
 
-| Layer | Runner | Libraries |
-|---|---|---|
-| Mastra agents / tools | Vitest | `vitest`, `@vitest/coverage-v8` |
-| Express API (`apps/api`) | Vitest + Supertest | `vitest`, `supertest`, `@types/supertest` |
-| React components (`apps/dashboard`) | Vitest + Testing Library | `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom` |
-| Python ML service (`apps/ml-service`) | pytest | `pytest`, `pytest-cov`, `httpx` (for FastAPI if used) |
+| Layer                                 | Runner                   | Libraries                                                                  |
+| ------------------------------------- | ------------------------ | -------------------------------------------------------------------------- |
+| Mastra agents / tools                 | Vitest                   | `vitest`, `@vitest/coverage-v8`                                            |
+| Express API (`apps/api`)              | Vitest + Supertest       | `vitest`, `supertest`, `@types/supertest`                                  |
+| React components (`apps/dashboard`)   | Vitest + Testing Library | `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom` |
+| Python ML service (`apps/ml-service`) | pytest                   | `pytest`, `pytest-cov`, `httpx` (for FastAPI if used)                      |
 
 Install these devDependencies before writing any tests. They are **not yet present** in the monorepo.
 
 ## Coverage Floors
 
-| Package | Minimum line coverage |
-|---|---|
-| `apps/api` | 70% |
-| `apps/dashboard` | 60% |
-| `src/mastra` | 60% |
-| `apps/ml-service` | 70% |
+| Package           | Minimum line coverage |
+| ----------------- | --------------------- |
+| `apps/api`        | 70%                   |
+| `apps/dashboard`  | 60%                   |
+| `src/mastra`      | 60%                   |
+| `apps/ml-service` | 70%                   |
 
 Coverage gates must be encoded in each package's Vitest config (`coverage.thresholds`) or `pytest.ini` (`--cov-fail-under`).
 
@@ -58,6 +58,7 @@ Every commit must be **atomic** (one logical change per commit) and follow this 
 **Scope:** package or feature area, e.g. `api`, `dashboard`, `mastra`, `ml`, `auth`, `inventory`
 
 **Examples:**
+
 ```
 feat(api): add Zod validation middleware for /products routes
 test(dashboard): add Register form submit and error state tests
@@ -66,6 +67,7 @@ refactor(dashboard): split sidebar.tsx into layout primitives
 ```
 
 **Never:**
+
 - Commit multiple unrelated changes in one commit
 - Use vague messages: `fix stuff`, `updates`, `WIP`, `misc`
 - Commit without tests when adding or changing behaviour

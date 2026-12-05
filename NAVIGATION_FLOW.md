@@ -10,26 +10,27 @@ The application now has a proper landing page as the entry point, with authentic
 
 ### Public Routes (No Authentication Required)
 
-| Route | Component | Description |
-|-------|-----------|-------------|
-| `/` | Landing | Marketing landing page with features, benefits, and CTAs |
-| `/login` | Login | User authentication page |
-| `/register` | Login | User registration page (same component, different mode) |
+| Route       | Component | Description                                              |
+| ----------- | --------- | -------------------------------------------------------- |
+| `/`         | Landing   | Marketing landing page with features, benefits, and CTAs |
+| `/login`    | Login     | User authentication page                                 |
+| `/register` | Login     | User registration page (same component, different mode)  |
 
 ### Protected Routes (Authentication Required)
 
-| Route | Component | Description |
-|-------|-----------|-------------|
+| Route        | Component | Description                                 |
+| ------------ | --------- | ------------------------------------------- |
 | `/dashboard` | Dashboard | Main dashboard with stats and quick actions |
-| `/products` | Products | Product inventory management |
-| `/sales` | Sales | Sales history and transactions |
-| `/alerts` | Alerts | System alerts and notifications |
+| `/products`  | Products  | Product inventory management                |
+| `/sales`     | Sales     | Sales history and transactions              |
+| `/alerts`    | Alerts    | System alerts and notifications             |
 
 ---
 
 ## Navigation Flow
 
 ### First-Time Visitor
+
 ```
 1. Visit site → Landing Page (/)
 2. Click "Get Started" or "Start Free Trial" → Register (/register)
@@ -37,6 +38,7 @@ The application now has a proper landing page as the entry point, with authentic
 ```
 
 ### Returning User
+
 ```
 1. Visit site → Landing Page (/)
 2. Click "Login" or "Sign In" → Login (/login)
@@ -44,6 +46,7 @@ The application now has a proper landing page as the entry point, with authentic
 ```
 
 ### Authenticated User
+
 ```
 1. Visit site → Landing Page (/)
    - If already logged in, can navigate directly to /dashboard
@@ -59,24 +62,28 @@ The application now has a proper landing page as the entry point, with authentic
 ## Landing Page Features
 
 ### Hero Section
+
 - Compelling headline with value proposition
 - AI-powered inventory management messaging
 - CTA buttons: "Start Free Trial" and "View Demo Dashboard"
 - Trust indicators: "No credit card required", "14-day free trial"
 
 ### Problem Section
+
 - Highlights pain points:
   - Overstocking (capital tied up)
   - Stockouts (lost sales)
   - Manual tracking (time wasted)
 
 ### Solution Section
+
 - Three key features:
   1. **Predict Demand** - 87% accuracy, seasonal analysis
   2. **Smart Restocking** - Optimal quantities, reorder alerts
   3. **Detect Slow Movers** - Anomaly detection, insights
 
 ### Impact Section
+
 - Key metrics:
   - 34% reduction in overstocking
   - 28% fewer stockouts
@@ -84,10 +91,12 @@ The application now has a proper landing page as the entry point, with authentic
   - 87% prediction accuracy
 
 ### CTA Section
+
 - Final conversion opportunity
 - "Start Free Trial" and "Sign In" buttons
 
 ### Footer
+
 - Branding and copyright
 
 ---
@@ -95,6 +104,7 @@ The application now has a proper landing page as the entry point, with authentic
 ## Authentication Logic
 
 ### Route Protection
+
 ```typescript
 // Protected route example
 <Route
@@ -112,11 +122,12 @@ The application now has a proper landing page as the entry point, with authentic
 ```
 
 ### Login/Register Redirect
+
 ```typescript
 // If already authenticated, redirect to dashboard
-<Route 
-  path="/login" 
-  element={token ? <Navigate to="/dashboard" /> : <Login />} 
+<Route
+  path="/login"
+  element={token ? <Navigate to="/dashboard" /> : <Login />}
 />
 ```
 
@@ -140,6 +151,7 @@ When logged in, users see a fixed sidebar with:
 ## URL Structure
 
 ### Development
+
 ```
 http://localhost:5173/              → Landing
 http://localhost:5173/login         → Login
@@ -151,6 +163,7 @@ http://localhost:5173/alerts        → Alerts (protected)
 ```
 
 ### Production
+
 ```
 https://yourdomain.com/             → Landing
 https://yourdomain.com/login        → Login
@@ -166,6 +179,7 @@ https://yourdomain.com/alerts       → Alerts (protected)
 ## State Management
 
 ### Authentication State (Zustand)
+
 ```typescript
 interface AuthState {
   token: string | null;
@@ -184,6 +198,7 @@ interface AuthState {
 ## Testing the Navigation
 
 ### Test Landing Page
+
 ```bash
 cd apps/dashboard
 npm run dev
@@ -191,6 +206,7 @@ npm run dev
 ```
 
 ### Test Authentication Flow
+
 1. Click "Get Started" on landing page
 2. Register a new account
 3. Should redirect to /dashboard
@@ -199,6 +215,7 @@ npm run dev
 6. Should redirect to /login
 
 ### Test Protected Routes
+
 1. Open browser in incognito mode
 2. Try to access http://localhost:5173/dashboard
 3. Should redirect to /login

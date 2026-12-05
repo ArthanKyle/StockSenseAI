@@ -1,7 +1,9 @@
 # StockSenseAI
+
 AI-Powered Inventory Intelligence Platform
 
 ## Overview
+
 StockSenseAI is a multi-tenant AI-driven inventory management system designed for small to medium businesses (SMEs).
 It goes beyond traditional inventory systems by integrating:
 
@@ -12,21 +14,26 @@ It goes beyond traditional inventory systems by integrating:
 - 🌐 External market awareness (web scraping)
 
 ## Problem Statement
+
 Small businesses often suffer from:
+
 - Overstock → wasted capital
 - Stockouts → lost sales
 - Poor demand forecasting
 - Lack of actionable insights
 
-##  Solution
+## Solution
+
 StockSenseAI provides:
+
 - AI-powered demand prediction
 - Intelligent restock recommendations
 - Slow-moving product detection
 - Real-time alerts
 - Natural language business insights via AI agents
 
-##  System Architecture
+## System Architecture
+
 ```
 Frontend (React + Zustand)
          ↓
@@ -46,69 +53,82 @@ ML Service (Python/FastAPI)
 ## Tech Stack
 
 ### Frontend
+
 - React (Vite)
 - Zustand (state management)
 - Recharts (analytics)
 - Lucide React (icons)
 
 ### Backend
+
 - Node.js + Express
 - Prisma ORM
 - PostgreSQL
 - Redis
 
 ### AI Layer
+
 - Mastra (Agents, Workflows, Tools)
 - OpenAI API
 
 ### ML Service
+
 - Python + FastAPI
 - NumPy (forecasting)
 
 ### Infrastructure
+
 - Docker + Docker Compose
 - node-cron (workers)
 
-##  Core Features
+## Core Features
 
 ### Multi-Tenant System
+
 - Business-level data isolation
 - Role-based access (Owner, Manager, Staff)
 
 ### Inventory Management
+
 - Product CRUD
 - Stock tracking
 - Inventory logs
 - Low-stock thresholds
 
 ### Sales Tracking
+
 - Record transactions
 - Revenue tracking
 - Sales analytics
 
 ### AI Decision Engine (Mastra)
+
 - Inventory Analyst Agent
 - Restock recommendations
 - Slow-moving detection explanation
 - Business Q&A
 
 ### Forecasting
+
 - 7-day demand prediction
 - Average daily sales
 - Risk scoring
 
 ### Alerts System
+
 - Low stock alerts
 - Slow-moving alerts
 - Demand spike alerts
 
 ### Redis Caching
+
 - Dashboard caching
 - Product caching
 - Alerts caching
 - AI response optimization
 
 ## 📁 Project Structure
+
 ```
 StockSenseAI/
 ├── apps/
@@ -155,6 +175,7 @@ npm install
 ```
 
 ## System URLs
+
 - Frontend: http://localhost:5173
 - API: http://localhost:5000
 - Mastra: http://localhost:4111
@@ -164,13 +185,16 @@ npm install
 ## AI Agent Design
 
 ### Inventory Analyst Agent
+
 Capabilities:
+
 - Analyze stock levels
 - Explain alerts
 - Recommend restocking
 - Answer business questions
 
 ## Data Flow
+
 ```
 User Action → API → PostgreSQL
                      ↓
@@ -186,12 +210,14 @@ User Action → API → PostgreSQL
 ```
 
 ## Security
+
 - JWT Authentication
 - Role-based authorization
 - Business-level data isolation
 - API protection via middleware
 
 ## Future Enhancements
+
 - Multi-branch inventory
 - Supplier integrations
 - Auto purchase orders
@@ -202,14 +228,17 @@ User Action → API → PostgreSQL
 - Supplier monitoring
 
 ## Vision
+
 StockSenseAI aims to become:
 **"The AI brain for small business inventory decisions"**
 
 ## Author
+
 **Arthan Kyle Ydeo**  
 Software Developer | System Architect
 
 ## License
+
 MIT License
 
 ---

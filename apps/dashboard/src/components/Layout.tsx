@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { path: '/products', icon: Package, label: 'Products' },
     { path: '/sales', icon: ShoppingCart, label: 'Sales' },
-    { path: '/alerts', icon: Bell, label: 'Alerts' }
+    { path: '/alerts', icon: Bell, label: 'Alerts' },
   ];
 
   return (
@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="sidebar-nav">
-          {navItems.map(item => (
+          {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
@@ -49,9 +49,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <main className="main-content">
-        {children}
-      </main>
+      <main className="main-content">{children}</main>
     </div>
   );
 }

@@ -10,12 +10,12 @@ const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   name: z.string(),
-  businessName: z.string()
+  businessName: z.string(),
 });
 
 const loginSchema = z.object({
   email: z.string().email(),
-  password: z.string()
+  password: z.string(),
 });
 
 router.post('/register', async (req, res) => {
@@ -33,11 +33,11 @@ router.post('/register', async (req, res) => {
             email,
             password: hashedPassword,
             name,
-            role: 'OWNER'
-          }
-        }
+            role: 'OWNER',
+          },
+        },
       },
-      include: { users: true }
+      include: { users: true },
     });
 
     const user = business.users[0];

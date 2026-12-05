@@ -19,43 +19,43 @@ export const inventoryAnalystAgent = new Agent({
     getInventoryStatus: {
       description: 'Get current inventory status for all products in the business',
       parameters: z.object({
-        businessId: z.string().describe('The business ID to query')
+        businessId: z.string().describe('The business ID to query'),
       }),
       execute: async ({ businessId }) => {
         // In production, this would call the API
         return {
           message: 'Connect this tool to your API endpoint at /api/products',
-          businessId
+          businessId,
         };
-      }
+      },
     },
     analyzeSlowMoving: {
-      description: 'Analyze slow-moving products that haven\'t sold recently',
+      description: "Analyze slow-moving products that haven't sold recently",
       parameters: z.object({
         businessId: z.string(),
-        days: z.number().default(30).describe('Number of days to look back')
+        days: z.number().default(30).describe('Number of days to look back'),
       }),
       execute: async ({ businessId, days }) => {
         return {
           message: 'Connect this tool to analyze sales data',
           businessId,
-          days
+          days,
         };
-      }
+      },
     },
     getRestockRecommendations: {
       description: 'Get AI-powered restock recommendations based on forecasts',
       parameters: z.object({
         businessId: z.string(),
-        productId: z.string().optional()
+        productId: z.string().optional(),
       }),
       execute: async ({ businessId, productId }) => {
         return {
           message: 'Connect this tool to forecast service',
           businessId,
-          productId
+          productId,
         };
-      }
-    }
-  }
+      },
+    },
+  },
 });

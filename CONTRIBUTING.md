@@ -12,12 +12,14 @@ Thank you for your interest in contributing to StockSenseAI!
 ## Code Style
 
 ### TypeScript/JavaScript
+
 - Use TypeScript for all new code
 - Follow ESLint rules
 - Use meaningful variable names
 - Add comments for complex logic
 
 ### Python
+
 - Follow PEP 8 style guide
 - Use type hints
 - Add docstrings for functions
@@ -25,6 +27,7 @@ Thank you for your interest in contributing to StockSenseAI!
 ## Commit Messages
 
 Use conventional commits:
+
 - `feat:` New feature
 - `fix:` Bug fix
 - `docs:` Documentation changes
@@ -45,6 +48,7 @@ Example: `feat: add product export functionality`
 ## Areas for Contribution
 
 ### High Priority
+
 - [ ] Web scraping implementation
 - [ ] Advanced ML models (Prophet, LSTM)
 - [ ] Real-time WebSocket updates
@@ -52,6 +56,7 @@ Example: `feat: add product export functionality`
 - [ ] Mobile app
 
 ### Medium Priority
+
 - [ ] Multi-branch support
 - [ ] Supplier integrations
 - [ ] Auto purchase orders
@@ -59,6 +64,7 @@ Example: `feat: add product export functionality`
 - [ ] Export/import functionality
 
 ### Low Priority
+
 - [ ] Dark mode
 - [ ] Internationalization
 - [ ] Custom themes

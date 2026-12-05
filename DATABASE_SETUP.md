@@ -5,6 +5,7 @@
 The PostgreSQL database has been successfully created and configured with all necessary tables.
 
 ### Database Details
+
 - **Host:** localhost (127.0.0.1)
 - **Port:** 5432
 - **Database:** inventory
@@ -12,6 +13,7 @@ The PostgreSQL database has been successfully created and configured with all ne
 - **Password:** postgres
 
 ### Tables Created
+
 ✅ Business
 ✅ User (with Role enum: OWNER, MANAGER, STAFF)
 ✅ Product
@@ -22,6 +24,7 @@ The PostgreSQL database has been successfully created and configured with all ne
 ✅ Forecast
 
 ### Indexes Created
+
 All necessary indexes for optimal query performance have been created.
 
 ## Connection String
@@ -49,12 +52,14 @@ docker exec stocksense-postgres psql -U postgres -d inventory -c "SELECT * FROM 
 Now you can start all services:
 
 ### Terminal 1: API Server
+
 ```bash
 cd apps/api
 npm run dev
 ```
 
 ### Terminal 2: ML Service
+
 ```bash
 cd apps/ml-service
 pip install -r requirements.txt
@@ -62,6 +67,7 @@ uvicorn main:app --reload --port 8000
 ```
 
 ### Terminal 3: Frontend
+
 ```bash
 cd apps/dashboard
 npm install
@@ -69,6 +75,7 @@ npm run dev
 ```
 
 ### Terminal 4: Background Worker
+
 ```bash
 cd apps/api
 npm run worker
@@ -83,9 +90,11 @@ npm run worker
 ## Troubleshooting
 
 ### If Prisma migrate doesn't work
+
 The schema has been created manually using SQL, so you don't need to run `prisma migrate`. The database is ready to use!
 
 ### Reset Database
+
 If you need to start fresh:
 
 ```bash
@@ -97,6 +106,7 @@ Get-Content apps/api/create-schema.sql | docker exec -i stocksense-postgres psql
 ```
 
 ### View Database in GUI
+
 You can use Prisma Studio:
 
 ```bash

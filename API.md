@@ -7,6 +7,7 @@ Base URL: `http://localhost:5000/api`
 All endpoints except `/auth/register` and `/auth/login` require JWT authentication.
 
 Include token in header:
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
@@ -16,6 +17,7 @@ Authorization: Bearer <your-jwt-token>
 ### Authentication
 
 #### Register
+
 ```http
 POST /api/auth/register
 Content-Type: application/json
@@ -40,6 +42,7 @@ Response: 201
 ```
 
 #### Login
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -59,6 +62,7 @@ Response: 200
 ### Products
 
 #### Get All Products
+
 ```http
 GET /api/products
 Authorization: Bearer <token>
@@ -81,6 +85,7 @@ Response: 200
 ```
 
 #### Create Product
+
 ```http
 POST /api/products
 Authorization: Bearer <token>
@@ -101,6 +106,7 @@ Response: 201
 ```
 
 #### Update Product
+
 ```http
 PUT /api/products/:id
 Authorization: Bearer <token>
@@ -116,6 +122,7 @@ Response: 200
 ```
 
 #### Delete Product
+
 ```http
 DELETE /api/products/:id
 Authorization: Bearer <token>
@@ -127,6 +134,7 @@ Response: 200
 ### Sales
 
 #### Get All Sales
+
 ```http
 GET /api/sales
 Authorization: Bearer <token>
@@ -151,6 +159,7 @@ Response: 200
 ```
 
 #### Create Sale
+
 ```http
 POST /api/sales
 Authorization: Bearer <token>
@@ -173,6 +182,7 @@ Response: 201
 ### Alerts
 
 #### Get All Alerts
+
 ```http
 GET /api/alerts
 Authorization: Bearer <token>
@@ -192,6 +202,7 @@ Response: 200
 ```
 
 #### Mark Alert as Read
+
 ```http
 PATCH /api/alerts/:id/read
 Authorization: Bearer <token>
@@ -203,6 +214,7 @@ Response: 200
 ### Dashboard
 
 #### Get Dashboard Stats
+
 ```http
 GET /api/dashboard/stats
 Authorization: Bearer <token>
@@ -224,6 +236,7 @@ Response: 200
 ### AI
 
 #### Ask AI Agent
+
 ```http
 POST /api/ai/ask
 Authorization: Bearer <token>
@@ -242,6 +255,7 @@ Response: 200
 ## Error Responses
 
 ### 400 Bad Request
+
 ```json
 {
   "error": "Validation error message"
@@ -249,6 +263,7 @@ Response: 200
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "error": "No token provided"
@@ -256,6 +271,7 @@ Response: 200
 ```
 
 ### 403 Forbidden
+
 ```json
 {
   "error": "Insufficient permissions"
@@ -263,6 +279,7 @@ Response: 200
 ```
 
 ### 500 Internal Server Error
+
 ```json
 {
   "error": "Internal server error"
@@ -277,6 +294,7 @@ Response: 200
 ## Caching
 
 The following endpoints use Redis caching:
+
 - `GET /api/products` (5 minutes)
 - `GET /api/alerts` (1 minute)
 - `GET /api/dashboard/stats` (2 minutes)

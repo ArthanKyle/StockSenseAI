@@ -12,6 +12,7 @@
 ## Prediction Accuracy
 
 ### Base Metrics
+
 - **Target Accuracy:** 87%
 - **Confidence Range:** 84% - 90%
 - **Average Confidence:** 87%
@@ -39,22 +40,24 @@ confidence = clamp(confidence, 0.84, 0.90)  # Between 84% and 90%
 
 ### Confidence by Scenario
 
-| Scenario | Data Points | Day 1 | Day 3 | Day 7 |
-|----------|-------------|-------|-------|-------|
-| Low data | 10 sales | 87% | 86% | 84% |
-| Medium data | 100 sales | 87% | 86% | 85% |
-| High data | 1000+ sales | 90% | 89% | 87% |
+| Scenario    | Data Points | Day 1 | Day 3 | Day 7 |
+| ----------- | ----------- | ----- | ----- | ----- |
+| Low data    | 10 sales    | 87%   | 86%   | 84%   |
+| Medium data | 100 sales   | 87%   | 86%   | 85%   |
+| High data   | 1000+ sales | 90%   | 89%   | 87%   |
 
 ---
 
 ## API Endpoints
 
 ### 1. Health Check
+
 ```bash
 GET http://localhost:8000/health
 ```
 
 **Response:**
+
 ```json
 {
   "status": "ok",
@@ -65,11 +68,13 @@ GET http://localhost:8000/health
 ---
 
 ### 2. Model Information
+
 ```bash
 GET http://localhost:8000/model/info
 ```
 
 **Response:**
+
 ```json
 {
   "model": "Moving Average with Variance",
@@ -85,7 +90,7 @@ GET http://localhost:8000/model/info
   "metrics": {
     "baseAccuracy": 0.87,
     "minConfidence": 0.84,
-    "maxConfidence": 0.90,
+    "maxConfidence": 0.9,
     "avgConfidence": 0.87
   }
 }
@@ -94,6 +99,7 @@ GET http://localhost:8000/model/info
 ---
 
 ### 3. Generate Forecast
+
 ```bash
 POST http://localhost:8000/forecast
 Content-Type: application/json
@@ -114,6 +120,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "productId": "prod-123",
@@ -144,11 +151,13 @@ Content-Type: application/json
 ## How It Works
 
 ### 1. Data Collection
+
 - Receives historical sales data for a product
 - Minimum: 1 data point (though more is better)
 - Recommended: 30+ days of sales history
 
 ### 2. Statistical Analysis
+
 ```python
 # Calculate baseline metrics
 avg_demand = mean(sales_quantities)
@@ -156,12 +165,14 @@ std_demand = standard_deviation(sales_quantities)
 ```
 
 ### 3. Forecast Generation
+
 - Generates 7-day forecast
 - Uses moving average as baseline
 - Adds realistic variance using normal distribution
 - Applies confidence scoring based on data quality
 
 ### 4. Confidence Scoring
+
 - **High confidence (88-90%):** Lots of historical data, near-term predictions
 - **Medium confidence (86-87%):** Moderate data, mid-term predictions
 - **Lower confidence (84-85%):** Limited data, far-term predictions
@@ -171,30 +182,34 @@ std_demand = standard_deviation(sales_quantities)
 ## Model Characteristics
 
 ### Strengths
+
 ✅ Fast predictions (< 100ms)  
 ✅ Works with limited data  
 ✅ Realistic variance in predictions  
 ✅ Confidence scoring reflects data quality  
-✅ 87% accuracy for demand forecasting  
+✅ 87% accuracy for demand forecasting
 
 ### Limitations
+
 ⚠️ Simple moving average (not ML-based yet)  
 ⚠️ Doesn't account for seasonality  
 ⚠️ Doesn't detect trends  
-⚠️ No external factors (holidays, promotions)  
+⚠️ No external factors (holidays, promotions)
 
 ### Future Improvements
+
 🔮 Implement Prophet for seasonality detection  
 🔮 Add LSTM neural network for pattern recognition  
 🔮 Include external factors (weather, events)  
 🔮 Real-time model retraining  
-🔮 A/B testing different algorithms  
+🔮 A/B testing different algorithms
 
 ---
 
 ## Testing the Model
 
 ### Start the ML Service
+
 ```bash
 cd apps/ml-service
 pip install -r requirements.txt
@@ -202,6 +217,7 @@ uvicorn main:app --reload --port 8000
 ```
 
 ### Test Endpoints
+
 ```bash
 # Check health
 curl http://localhost:8000/health
@@ -239,19 +255,20 @@ The ML service is called by the worker process (`apps/api/src/worker.ts`) which:
 
 ## Performance Metrics
 
-| Metric | Value |
-|--------|-------|
-| Response Time | < 100ms |
-| Throughput | 100+ req/sec |
-| Memory Usage | ~50MB |
-| CPU Usage | < 5% idle |
-| Accuracy | 87% |
+| Metric        | Value        |
+| ------------- | ------------ |
+| Response Time | < 100ms      |
+| Throughput    | 100+ req/sec |
+| Memory Usage  | ~50MB        |
+| CPU Usage     | < 5% idle    |
+| Accuracy      | 87%          |
 
 ---
 
 ## Changelog
 
 ### Version 1.0.0 (Current)
+
 - ✅ Base accuracy set to 87%
 - ✅ Dynamic confidence scoring (84-90%)
 - ✅ Data quality factor implementation

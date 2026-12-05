@@ -8,11 +8,14 @@ router.use(authenticate);
 router.post('/ask', async (req: AuthRequest, res) => {
   try {
     const { question } = req.body;
-    
-    const response = await axios.post(`${process.env.MASTRA_API_URL}/api/agents/inventoryAnalyst/generate`, {
-      messages: [{ role: 'user', content: question }],
-      businessId: req.user!.businessId
-    });
+
+    const response = await axios.post(
+      `${process.env.MASTRA_API_URL}/api/agents/inventoryAnalyst/generate`,
+      {
+        messages: [{ role: 'user', content: question }],
+        businessId: req.user!.businessId,
+      }
+    );
 
     res.json({ answer: response.data });
   } catch (error: any) {

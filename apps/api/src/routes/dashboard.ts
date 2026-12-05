@@ -10,7 +10,7 @@ router.get('/stats', async (req: AuthRequest, res) => {
   try {
     const cacheKey = `dashboard:${req.user!.businessId}`;
     const cached = await redisClient.get(cacheKey);
-    
+
     if (cached) {
       return res.json(JSON.parse(cached));
     }
@@ -20,27 +20,27 @@ router.get('/stats', async (req: AuthRequest, res) => {
       prisma.product.count({
         where: {
           businessId: req.user!.businessId,
-          currentStock: { lte: prisma.product.fields.lowStockThreshold }
-        }
+          currentStock: { lte: prisma.product.fields.lowStockThreshold },
+        },
       }),
       prisma.sale.aggregate({
         where: { businessId: req.user!.businessId },
-        _sum: { totalAmount: true }
+        _sum: { totalAmount: true },
       }),
       prisma.sale.findMany({
         where: {
           businessId: req.user!.businessId,
-          createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
+          createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
         },
-        select: { totalAmount: true, createdAt: true }
-      })
+        select: { totalAmount: true, createdAt: true },
+      }),
     ]);
 
     const stats = {
       totalProducts,
       lowStockCount,
       totalRevenue: totalSales._sum.totalAmount || 0,
-      recentSalesData: recentSales
+      recentSalesData: recentSales,
     };
 
     await redisClient.setEx(cacheKey, 120, JSON.stringify(stats));

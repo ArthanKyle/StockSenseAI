@@ -8,18 +8,18 @@ export default function Products() {
   const [products, setProducts] = useState<any[]>([]);
 
   useEffect(() => {
-    axios.get('/api/products', {
-      headers: { Authorization: `Bearer ${token}` }
-    }).then(res => setProducts(res.data));
+    axios
+      .get('/api/products', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => setProducts(res.data));
   }, [token]);
 
   return (
     <div className="products-container">
       <div className="products-header">
         <h1 className="products-title">Products</h1>
-        <button className="add-product-button">
-          + Add Product
-        </button>
+        <button className="add-product-button">+ Add Product</button>
       </div>
 
       <div className="products-table-container">
@@ -44,7 +44,7 @@ export default function Products() {
                 </td>
               </tr>
             ) : (
-              products.map(product => (
+              products.map((product) => (
                 <tr key={product.id}>
                   <td className="product-name">{product.name}</td>
                   <td className="product-sku">{product.sku}</td>
@@ -52,11 +52,13 @@ export default function Products() {
                     <span className="product-category">{product.category}</span>
                   </td>
                   <td>
-                    <span className={
-                      product.currentStock <= product.lowStockThreshold 
-                        ? 'stock-badge stock-badge-low' 
-                        : 'stock-badge stock-badge-normal'
-                    }>
+                    <span
+                      className={
+                        product.currentStock <= product.lowStockThreshold
+                          ? 'stock-badge stock-badge-low'
+                          : 'stock-badge stock-badge-normal'
+                      }
+                    >
                       {product.currentStock} units
                     </span>
                   </td>

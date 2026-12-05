@@ -1,61 +1,59 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import axios from 'axios';
-import { Checkbox } from "../components/ui/checkbox";
-import { Brain, Mail, Lock, User, Building, AlertCircle, CheckCircle } from "lucide-react";
+import apiClient from '../lib/api-client';
+import { Checkbox } from '../components/ui/checkbox';
+import { Brain, Mail, Lock, User, Building, AlertCircle, CheckCircle } from 'lucide-react';
 import '../styles/Register.css';
-
-const API_URL = 'http://localhost:5000';
 
 export default function Register() {
   const navigate = useNavigate();
-  const setAuth = useAuthStore(state => state.setAuth);
+  const setAuth = useAuthStore((state) => state.setAuth);
   const [formData, setFormData] = useState({
-    fullName: "",
-    company: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
+    fullName: '',
+    company: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
     agreeToTerms: false,
   });
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setLoading(true);
 
     // Validation
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
+      setError('Passwords do not match');
       setLoading(false);
       return;
     }
 
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError('Password must be at least 6 characters');
       setLoading(false);
       return;
     }
 
     if (!formData.agreeToTerms) {
-      setError("Please agree to the terms and conditions");
+      setError('Please agree to the terms and conditions');
       setLoading(false);
       return;
     }
 
     try {
-      const { data } = await axios.post(`${API_URL}/api/auth/register`, {
+      const { data } = await apiClient.post('/api/auth/register', {
         email: formData.email,
         password: formData.password,
         name: formData.fullName,
-        businessName: formData.company || formData.fullName + "'s Business"
+        businessName: formData.company || formData.fullName + "'s Business",
       });
-      
+
       setAuth(data.token, data.user);
-      navigate("/dashboard");
+      navigate('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.error || 'Registration failed. Please try again.');
     } finally {
@@ -74,7 +72,9 @@ export default function Register() {
             </div>
             <span className="register-logo-text">StockSenseAI</span>
           </Link>
-          <p className="register-logo-description">Start your 14-day free trial. No credit card required.</p>
+          <p className="register-logo-description">
+            Start your 14-day free trial. No credit card required.
+          </p>
         </div>
 
         <div className="register-grid">
@@ -111,7 +111,7 @@ export default function Register() {
               <h2 className="register-form-title">Create Your Account</h2>
               <p className="register-form-description">Get started with StockSenseAI in minutes</p>
             </div>
-            
+
             <div className="register-form-content">
               <form onSubmit={handleSubmit} className="register-form">
                 {error && (
@@ -123,7 +123,9 @@ export default function Register() {
 
                 <div className="register-fields-row">
                   <div className="register-field">
-                    <label htmlFor="fullName" className="register-label">Full Name *</label>
+                    <label htmlFor="fullName" className="register-label">
+                      Full Name *
+                    </label>
                     <div className="register-input-wrapper">
                       <User className="register-input-icon" />
                       <input
@@ -138,7 +140,9 @@ export default function Register() {
                   </div>
 
                   <div className="register-field">
-                    <label htmlFor="company" className="register-label">Company Name</label>
+                    <label htmlFor="company" className="register-label">
+                      Company Name
+                    </label>
                     <div className="register-input-wrapper">
                       <Building className="register-input-icon" />
                       <input
@@ -153,7 +157,9 @@ export default function Register() {
                 </div>
 
                 <div className="register-field">
-                  <label htmlFor="email" className="register-label">Email Address *</label>
+                  <label htmlFor="email" className="register-label">
+                    Email Address *
+                  </label>
                   <div className="register-input-wrapper">
                     <Mail className="register-input-icon" />
                     <input
@@ -169,7 +175,9 @@ export default function Register() {
                 </div>
 
                 <div className="register-field">
-                  <label htmlFor="password" className="register-label">Password *</label>
+                  <label htmlFor="password" className="register-label">
+                    Password *
+                  </label>
                   <div className="register-input-wrapper">
                     <Lock className="register-input-icon" />
                     <input
@@ -186,7 +194,9 @@ export default function Register() {
                 </div>
 
                 <div className="register-field">
-                  <label htmlFor="confirmPassword" className="register-label">Confirm Password *</label>
+                  <label htmlFor="confirmPassword" className="register-label">
+                    Confirm Password *
+                  </label>
                   <div className="register-input-wrapper">
                     <Lock className="register-input-icon" />
                     <input
@@ -194,7 +204,9 @@ export default function Register() {
                       type="password"
                       placeholder="Re-enter your password"
                       value={formData.confirmPassword}
-                      onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, confirmPassword: e.target.value })
+                      }
                       className="register-input"
                       required
                     />
@@ -205,20 +217,24 @@ export default function Register() {
                   <Checkbox
                     id="terms"
                     checked={formData.agreeToTerms}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setFormData({ ...formData, agreeToTerms: checked as boolean })
                     }
                   />
                   <label htmlFor="terms" className="register-terms-label">
-                    I agree to the{" "}
-                    <a href="#" className="register-terms-link">Terms of Service</a>
-                    {" "}and{" "}
-                    <a href="#" className="register-terms-link">Privacy Policy</a>
+                    I agree to the{' '}
+                    <a href="#" className="register-terms-link">
+                      Terms of Service
+                    </a>{' '}
+                    and{' '}
+                    <a href="#" className="register-terms-link">
+                      Privacy Policy
+                    </a>
                   </label>
                 </div>
 
                 <button type="submit" className="register-submit-btn" disabled={loading}>
-                  {loading ? "Creating Account..." : "Create Account"}
+                  {loading ? 'Creating Account...' : 'Create Account'}
                 </button>
 
                 <div className="register-divider">

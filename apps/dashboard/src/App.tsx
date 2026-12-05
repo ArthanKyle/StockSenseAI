@@ -19,7 +19,7 @@ function App() {
       <Route path="/register" element={token ? <Navigate to="/dashboard" /> : <Register />} />
       <Route path="/login" element={token ? <Navigate to="/dashboard" /> : <Login />} />
       <Route path="/register" element={token ? <Navigate to="/dashboard" /> : <Register />} />
-      
+
       {/* Protected routes */}
       <Route
         path="/dashboard"
@@ -69,7 +69,7 @@ function App() {
           )
         }
       />
-      
+
       {/* Catch all */}
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>

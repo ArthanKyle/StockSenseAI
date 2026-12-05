@@ -114,6 +114,7 @@
 ## Data Flow Diagrams
 
 ### 1. User Registration Flow
+
 ```
 ┌──────┐     ┌─────────┐     ┌──────────┐     ┌──────────┐
 │ User │────▶│Frontend │────▶│   API    │────▶│ Database │
@@ -139,6 +140,7 @@
 ```
 
 ### 2. Product Creation Flow
+
 ```
 ┌──────┐     ┌─────────┐     ┌──────────┐     ┌──────────┐
 │ User │────▶│Frontend │────▶│   API    │────▶│ Database │
@@ -165,6 +167,7 @@
 ```
 
 ### 3. Sale Recording Flow
+
 ```
 ┌──────┐     ┌─────────┐     ┌──────────┐
 │ User │────▶│Frontend │────▶│   API    │
@@ -192,6 +195,7 @@
 ```
 
 ### 4. Alert Generation Flow
+
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │ Cron Worker  │────▶│  Database    │────▶│ Check Rules  │
@@ -222,6 +226,7 @@
 ```
 
 ### 5. Forecast Generation Flow
+
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │ Cron Worker  │────▶│  Database    │────▶│ Sales History│
@@ -252,6 +257,7 @@
 ## Component Responsibilities
 
 ### Frontend (React)
+
 - User interface rendering
 - State management (Zustand)
 - API communication
@@ -260,6 +266,7 @@
 - Route management
 
 ### Backend API (Express)
+
 - Request routing
 - Authentication/Authorization
 - Business logic
@@ -269,6 +276,7 @@
 - Response formatting
 
 ### Database (PostgreSQL)
+
 - Data persistence
 - Relationships
 - Constraints
@@ -277,12 +285,14 @@
 - Data integrity
 
 ### Cache (Redis)
+
 - Temporary data storage
 - Session management
 - Performance optimization
 - TTL management
 
 ### Worker (Node.js)
+
 - Scheduled tasks
 - Background processing
 - Alert generation
@@ -290,12 +300,14 @@
 - Data cleanup
 
 ### ML Service (Python)
+
 - Demand forecasting
 - Statistical analysis
 - Prediction algorithms
 - Confidence scoring
 
 ### AI Agent (Mastra)
+
 - Natural language processing
 - Inventory analysis
 - Recommendations
@@ -359,18 +371,21 @@
 ## Scalability Considerations
 
 ### Horizontal Scaling
+
 - Stateless API design
 - Redis for shared state
 - Load balancer ready
 - Database connection pooling
 
 ### Vertical Scaling
+
 - Efficient queries
 - Proper indexing
 - Caching strategy
 - Background processing
 
 ### Future Improvements
+
 - Message queue (RabbitMQ)
 - Microservices architecture
 - Read replicas
@@ -380,36 +395,42 @@
 ## Technology Choices
 
 ### Why Express?
+
 - Mature ecosystem
 - Middleware support
 - TypeScript compatible
 - Easy to scale
 
 ### Why Prisma?
+
 - Type-safe queries
 - Auto-generated types
 - Migration management
 - Multi-database support
 
 ### Why Redis?
+
 - Fast in-memory storage
 - TTL support
 - Pub/sub capabilities
 - Session management
 
 ### Why FastAPI?
+
 - Fast performance
 - Auto documentation
 - Type hints
 - Async support
 
 ### Why Mastra?
+
 - AI agent framework
 - Tool integration
 - Observability
 - OpenAI integration
 
 ### Why React?
+
 - Component-based
 - Large ecosystem
 - Vite for speed
@@ -418,6 +439,7 @@
 ---
 
 This architecture is designed for:
+
 - ✅ Scalability
 - ✅ Maintainability
 - ✅ Security

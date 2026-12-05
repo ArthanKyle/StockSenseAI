@@ -8,18 +8,18 @@ export default function Sales() {
   const [sales, setSales] = useState<any[]>([]);
 
   useEffect(() => {
-    axios.get('/api/sales', {
-      headers: { Authorization: `Bearer ${token}` }
-    }).then(res => setSales(res.data));
+    axios
+      .get('/api/sales', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => setSales(res.data));
   }, [token]);
 
   return (
     <div className="sales-container">
       <div className="sales-header">
         <h1 className="sales-title">Sales History</h1>
-        <button className="record-sale-button">
-          + Record Sale
-        </button>
+        <button className="record-sale-button">+ Record Sale</button>
       </div>
 
       <div className="sales-table-container">
@@ -43,7 +43,7 @@ export default function Sales() {
                 </td>
               </tr>
             ) : (
-              sales.map(sale => (
+              sales.map((sale) => (
                 <tr key={sale.id}>
                   <td className="sale-date">
                     {new Date(sale.createdAt).toLocaleDateString('en-US', {
@@ -51,7 +51,7 @@ export default function Sales() {
                       month: 'short',
                       day: 'numeric',
                       hour: '2-digit',
-                      minute: '2-digit'
+                      minute: '2-digit',
                     })}
                   </td>
                   <td>
