@@ -38,9 +38,18 @@ jobs:
 
       - name: Install Node dependencies
         run: |
-          npm ci || npm install
-          if [ -f apps/api/package.json ]; then (cd apps/api && (npm ci || npm install)); fi
-          if [ -f apps/dashboard/package.json ]; then (cd apps/dashboard && (npm ci || npm install)); fi
+          npm install --legacy-peer-deps
+          if [ -f apps/api/package.json ]; then
+            cd apps/api
+            npm install --legacy-peer-deps
+            if [ -f prisma/schema.prisma ]; then npx prisma generate; fi
+            cd ../..
+          fi
+          if [ -f apps/dashboard/package.json ]; then
+            cd apps/dashboard
+            npm install --legacy-peer-deps
+            cd ../..
+          fi
 
       - name: Install Python dependencies
         run: |
