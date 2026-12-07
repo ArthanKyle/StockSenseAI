@@ -32,7 +32,7 @@ router.get('/', async (req: AuthRequest, res) => {
 router.patch('/:id/read', async (req: AuthRequest, res) => {
   try {
     await prisma.alert.updateMany({
-      where: { id: req.params.id, businessId: req.user!.businessId },
+      where: { id: String(req.params.id), businessId: req.user!.businessId },
       data: { isRead: true },
     });
 

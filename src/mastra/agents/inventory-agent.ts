@@ -1,8 +1,8 @@
 import { Agent } from '@mastra/core/agent';
-import { openai } from '@mastra/core/providers';
 import { z } from 'zod';
 
 export const inventoryAnalystAgent = new Agent({
+  id: 'inventory-analyst',
   name: 'inventoryAnalyst',
   instructions: `You are an AI inventory analyst for StockSenseAI. Your role is to:
   
@@ -14,14 +14,14 @@ export const inventoryAnalystAgent = new Agent({
   6. Help optimize stock levels to prevent overstock and stockouts
   
   Be concise, data-driven, and actionable in your responses. Always provide specific numbers and recommendations.`,
-  model: openai('gpt-4o'),
+  model: 'openai/gpt-4o-mini',
   tools: {
     getInventoryStatus: {
       description: 'Get current inventory status for all products in the business',
       parameters: z.object({
         businessId: z.string().describe('The business ID to query'),
       }),
-      execute: async ({ businessId }) => {
+      execute: async ({ businessId }: { businessId: string }) => {
         // In production, this would call the API
         return {
           message: 'Connect this tool to your API endpoint at /api/products',
@@ -35,7 +35,7 @@ export const inventoryAnalystAgent = new Agent({
         businessId: z.string(),
         days: z.number().default(30).describe('Number of days to look back'),
       }),
-      execute: async ({ businessId, days }) => {
+      execute: async ({ businessId, days }: { businessId: string; days?: number }) => {
         return {
           message: 'Connect this tool to analyze sales data',
           businessId,
@@ -49,7 +49,7 @@ export const inventoryAnalystAgent = new Agent({
         businessId: z.string(),
         productId: z.string().optional(),
       }),
-      execute: async ({ businessId, productId }) => {
+      execute: async ({ businessId, productId }: { businessId: string; productId?: string }) => {
         return {
           message: 'Connect this tool to forecast service',
           businessId,

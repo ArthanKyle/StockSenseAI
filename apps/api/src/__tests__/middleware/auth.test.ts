@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { authenticate, authorize, authorizeForEndpoint } from '../../middleware/auth';
+import { authenticate, authorize, authorizeForEndpoint, AuthRequest } from '../../middleware/auth';
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../../lib/prisma.js';
@@ -21,7 +21,7 @@ describe('RBAC middleware', () => {
       headers: {},
       params: { businessId },
       body: { businessId },
-    } as Request;
+    } as unknown as Request;
     return req;
   };
 
@@ -49,7 +49,7 @@ describe('RBAC middleware', () => {
 
   describe('authenticate', () => {
     it('should return 401 if no token provided', () => {
-      const req = mockRequest('OWNER', 'business-123');
+      const req = mockRequest('OWNER', 'business-123') as AuthRequest;
       delete (req.headers as any).authorization;
       const res = mockResponse();
 
@@ -60,7 +60,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should return 401 for invalid token', () => {
-      const req = mockRequest('OWNER', 'business-123');
+      const req = mockRequest('OWNER', 'business-123') as AuthRequest;
       (req.headers as any).authorization = 'Bearer invalid-token';
       const res = mockResponse();
 
@@ -71,7 +71,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should set user on request and call next for valid token', () => {
-      const req = mockRequest('OWNER', 'business-123');
+      const req = mockRequest('OWNER', 'business-123') as AuthRequest;
       (req.headers as any).authorization = `Bearer ${validToken}`;
       const res = mockResponse();
 

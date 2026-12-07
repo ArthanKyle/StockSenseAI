@@ -14,5 +14,6 @@ export default defineConfig({
         statements: 70,
       },
     },
+    exclude: ['dist/**', 'node_modules/**'],
   },
 });

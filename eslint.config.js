@@ -4,7 +4,7 @@ import typescriptParser from "@typescript-eslint/parser";
 
 export default [
   {
-    ignores: ["node_modules/**", "dist/**", ".build/**", ".next/**"],
+    ignores: ["node_modules/**", "dist/**", "coverage/**", ".build/**", ".next/**", ".mastra/**"],
   },
   {
     files: ["apps/dashboard/src/**/*.{ts,tsx}", "**/__tests__/**"],

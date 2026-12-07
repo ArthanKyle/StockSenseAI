@@ -23,7 +23,7 @@ router.get('/:productId', async (req: AuthRequest, res) => {
 
     // Validate product ownership
     const product = await prisma.product.findUnique({
-      where: { id: productId, businessId: req.user!.businessId },
+      where: { id: String(productId), businessId: req.user!.businessId },
     });
 
     if (!product) {
@@ -40,7 +40,7 @@ router.get('/:productId', async (req: AuthRequest, res) => {
         createdAt: { gte: thirtyDaysAgo },
         items: {
           some: {
-            productId: productId,
+            productId: String(productId),
           },
         },
       },
@@ -50,7 +50,7 @@ router.get('/:productId', async (req: AuthRequest, res) => {
     let totalSales = 0;
     for (const sale of sales) {
       for (const item of sale.items) {
-        if (item.productId === productId) {
+        if (item.productId === String(productId)) {
           totalSales += item.quantity;
         }
       }
@@ -64,7 +64,7 @@ router.get('/:productId', async (req: AuthRequest, res) => {
     const salesHistory = sales
       .flatMap((sale) =>
         sale.items
-          .filter((item) => item.productId === productId)
+          .filter((item) => item.productId === String(productId))
           .map((item) => ({
             date: sale.createdAt.toISOString(),
             quantity: item.quantity,
@@ -103,13 +103,18 @@ router.get('/:productId', async (req: AuthRequest, res) => {
     // Upsert forecast (overwrite existing)
     await prisma.forecast.upsert({
       where: {
-        productId_businessId: { productId, businessId: req.user!.businessId },
+        productId_forecastDate: {
+          productId: String(productId),
+          forecastDate: new Date(),
+        },
       },
-      update: { predictions },
+      update: { predictedDemand: predictions[0].predictedDemand, confidence: predictions[0].confidence },
       create: {
-        productId,
+        productId: String(productId),
         businessId: req.user!.businessId,
-        predictions,
+        forecastDate: new Date(),
+        predictedDemand: predictions[0].predictedDemand,
+        confidence: predictions[0].confidence,
         createdAt: new Date(),
       },
     });

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { cacheMiddleware, invalidateCache } from '../../middleware/cache';
 import { Request, Response, NextFunction } from 'express';
 import { redisClient } from '../../lib/redis.js';
@@ -20,7 +20,7 @@ describe('cache middleware', () => {
       path,
       query,
       user: { businessId },
-    } as Request;
+    } as unknown as Request;
     return req;
   };
 
@@ -30,6 +30,7 @@ describe('cache middleware', () => {
       setHeader: vi.fn(),
       writableEnded: false,
     } as unknown as Response;
+    Object.defineProperty(res, 'writableEnded', { value: false, writable: true });
     return res;
   };
 
@@ -37,9 +38,9 @@ describe('cache middleware', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (redisClient as vi.Mock).get.mockClear();
-    (redisClient as vi.Mock).setEx.mockClear();
-    (redisClient as vi.Mock).del.mockClear();
+    (redisClient.get as Mock).mockClear();
+    (redisClient.setEx as Mock).mockClear();
+    (redisClient.del as Mock).mockClear();
   });
 
   it('should skip cache for non-GET requests', async () => {
@@ -95,9 +96,9 @@ describe('cache middleware', () => {
   it('should handle Redis connection errors gracefully', async () => {
     const req = mockRequest('GET', '/api/products', 'business-123');
     const res = mockResponse();
-    res.writableEnded = false;
+    Object.defineProperty(res, 'writableEnded', { value: false, writable: true });
 
-    (redisClient as vi.Mock).get.mockRejectedValue(new Error('Connection refused'));
+    (redisClient.get as Mock).mockRejectedValue(new Error('Connection refused'));
 
     await cacheMiddleware(req, res, mockNext);
 
@@ -107,10 +108,10 @@ describe('cache middleware', () => {
   it('should handle Redis setEx errors gracefully', async () => {
     const req = mockRequest('GET', '/api/products', 'business-123');
     const res = mockResponse();
-    res.writableEnded = false;
+    Object.defineProperty(res, 'writableEnded', { value: false, writable: true });
 
-    (redisClient as vi.Mock).get.mockResolvedValue(null);
-    (redisClient as vi.Mock).setEx.mockRejectedValue(new Error('Connection refused'));
+    (redisClient.get as Mock).mockResolvedValue(null);
+    (redisClient.setEx as Mock).mockRejectedValue(new Error('Connection refused'));
 
     await cacheMiddleware(req, res, mockNext);
 

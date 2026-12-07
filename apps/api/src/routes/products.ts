@@ -120,7 +120,7 @@ router.put('/:id', async (req: AuthRequest, res) => {
     const data = productSchema.parse(req.body);
 
     const product = await prisma.product.update({
-      where: { id: req.params.id, businessId: req.user!.businessId },
+      where: { id: String(req.params.id), businessId: req.user!.businessId },
       data,
     });
 
@@ -151,7 +151,7 @@ router.put('/:id', async (req: AuthRequest, res) => {
 router.delete('/:id', async (req: AuthRequest, res) => {
   try {
     await prisma.product.delete({
-      where: { id: req.params.id, businessId: req.user!.businessId },
+      where: { id: String(req.params.id), businessId: req.user!.businessId },
     });
 
     res.json({ message: 'Product deleted' });

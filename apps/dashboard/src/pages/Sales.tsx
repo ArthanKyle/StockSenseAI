@@ -83,7 +83,7 @@ export default function Sales() {
                     <span className="sale-items">{sale.items.length} items</span>
                   </td>
                   <td className="sale-total">${sale.totalAmount.toFixed(2)}</td>
-                  <td className="sale-staff">{sale.user.name}</td>
+                  <td className="sale-staff">{sale.user?.name ?? 'Unknown'}</td>
                 </tr>
               ))
             )}

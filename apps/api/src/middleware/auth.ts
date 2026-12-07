@@ -1,20 +1,15 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction, RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../lib/prisma.js';
 
-export interface AuthRequest extends Request {
-  user?: {
-    id: string;
-    businessId: string;
-    role: 'OWNER' | 'MANAGER' | 'STAFF';
-  };
-}
+export type AuthRequest = Request;
 
-export const authenticate = (req: AuthRequest, res: Response, next: NextFunction) => {
+export const authenticate: RequestHandler = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
 
   if (!token) {
-    return res.status(401).json({ error: 'No token provided' });
+    res.status(401).json({ error: 'No token provided' });
+    return;
   }
 
   try {
@@ -26,14 +21,16 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
     };
     next();
   } catch (error) {
-    return res.status(401).json({ error: 'Invalid token' });
+    res.status(401).json({ error: 'Invalid token' });
+    return;
   }
 };
 
 export const authorize = (...allowedRoles: ('OWNER' | 'MANAGER' | 'STAFF')[]) => {
   return async (req: AuthRequest, res: Response, next: NextFunction) => {
-    if (!req.user || !allowedRoles.includes(req.user.role)) {
-      return res.status(403).json({ error: 'Insufficient permissions' });
+    if (!req.user || !allowedRoles.includes(req.user.role as 'OWNER' | 'MANAGER' | 'STAFF')) {
+      res.status(403).json({ error: 'Insufficient permissions' });
+      return;
     }
 
     // For STAFF, restrict to read-only endpoints
@@ -49,13 +46,15 @@ export const authorize = (...allowedRoles: ('OWNER' | 'MANAGER' | 'STAFF')[]) =>
       const isReadOnly = req.method === 'GET' && readOnlyPaths.some((path) => req.path.startsWith(path));
 
       if (!isReadOnly) {
-        return res.status(403).json({ error: 'Insufficient permissions' });
+        res.status(403).json({ error: 'Insufficient permissions' });
+        return;
       }
     }
 
     // For MANAGER, restrict /api/ai access
     if (req.user.role === 'MANAGER' && req.path.startsWith('/api/ai')) {
-      return res.status(403).json({ error: 'Insufficient permissions' });
+      res.status(403).json({ error: 'Insufficient permissions' });
+      return;
     }
 
     // Verify businessId ownership
@@ -72,7 +71,8 @@ export const authorize = (...allowedRoles: ('OWNER' | 'MANAGER' | 'STAFF')[]) =>
       });
 
       if (user?.businessId !== targetBusinessId) {
-        return res.status(403).json({ error: 'Insufficient permissions' });
+        res.status(403).json({ error: 'Insufficient permissions' });
+        return;
       }
     } catch (err) {
       // If prisma fails, allow request to continue (fallback)
@@ -87,23 +87,27 @@ export const authorize = (...allowedRoles: ('OWNER' | 'MANAGER' | 'STAFF')[]) =>
 export const authorizeForEndpoint = (endpoint: string, method: string = 'GET') => {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
-      return res.status(401).json({ error: 'Unauthorized' });
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
     }
 
     const { role, businessId } = req.user;
 
     // OWNER has full access
     if (role === 'OWNER') {
-      return next();
+      next();
+      return;
     }
 
     // STAFF: only GET to specific endpoints
     if (role === 'STAFF') {
       const readOnlyEndpoints = ['/api/products', '/api/sales', '/api/alerts', '/api/dashboard/stats'];
       if (method === 'GET' && readOnlyEndpoints.some((ep) => endpoint.startsWith(ep))) {
-        return next();
+        next();
+        return;
       }
-      return res.status(403).json({ error: 'Insufficient permissions' });
+      res.status(403).json({ error: 'Insufficient permissions' });
+      return;
     }
 
     // MANAGER: GET, POST, PUT on products/sales/alerts, NOT /api/ai
@@ -112,14 +116,16 @@ export const authorizeForEndpoint = (endpoint: string, method: string = 'GET') =
       const isAiEndpoint = endpoint.startsWith('/api/ai');
 
       if (isAiEndpoint) {
-        return res.status(403).json({ error: 'Insufficient permissions' });
+        res.status(403).json({ error: 'Insufficient permissions' });
+        return;
       }
 
       if (
         allowedEndpoints.some((ep) => endpoint.startsWith(ep)) &&
         ['GET', 'POST', 'PUT'].includes(method)
       ) {
-        return next();
+        next();
+        return;
       }
 
       // Check for businessId verification
@@ -127,12 +133,14 @@ export const authorizeForEndpoint = (endpoint: string, method: string = 'GET') =
         req.params.businessId || req.body?.businessId || businessId;
 
       if (targetBusinessId === businessId) {
-        return next();
+        next();
+        return;
       }
 
-      return res.status(403).json({ error: 'Insufficient permissions' });
+      res.status(403).json({ error: 'Insufficient permissions' });
+      return;
     }
 
-    return res.status(403).json({ error: 'Insufficient permissions' });
+    res.status(403).json({ error: 'Insufficient permissions' });
   };
 };
