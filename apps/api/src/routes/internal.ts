@@ -69,8 +69,9 @@ router.get('/sales-history/:productId', async (req, res) => {
     }
 
     res.json(result);
-  } catch (error: any) {
-    res.status(500).json({ error: 'Internal server error' });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

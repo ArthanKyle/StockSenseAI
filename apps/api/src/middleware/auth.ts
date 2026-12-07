@@ -18,8 +18,12 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as any;
-    req.user = decoded;
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { id: string; businessId: string; role: string };
+    req.user = decoded as {
+      id: string;
+      businessId: string;
+      role: 'OWNER' | 'MANAGER' | 'STAFF';
+    };
     next();
   } catch (error) {
     return res.status(401).json({ error: 'Invalid token' });

@@ -30,8 +30,9 @@ router.get('/', async (req: AuthRequest, res) => {
       orderBy: { createdAt: 'desc' },
     });
     res.json(products);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 
@@ -75,8 +76,9 @@ router.post('/', async (req: AuthRequest, res) => {
     });
 
     res.status(201).json(product);
-  } catch (error: any) {
-    res.status(400).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -123,8 +125,9 @@ router.put('/:id', async (req: AuthRequest, res) => {
     });
 
     res.json(product);
-  } catch (error: any) {
-    res.status(400).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -152,8 +155,9 @@ router.delete('/:id', async (req: AuthRequest, res) => {
     });
 
     res.json({ message: 'Product deleted' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

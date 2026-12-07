@@ -3,7 +3,6 @@ import axios from 'axios';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
 import { authenticate, AuthRequest } from '../middleware/auth.js';
-import { NotFoundError, InternalError } from '../lib/errors.js';
 
 const router = Router();
 router.use(authenticate);
@@ -17,16 +16,6 @@ const ForecastResponseSchema = z.array(
     confidence: z.number().min(0).max(1),
   })
 );
-
-const ForecastRequestSchema = z.object({
-  productId: z.string().uuid(),
-  salesHistory: z.array(
-    z.object({
-      date: z.string().datetime(),
-      quantity: z.number().int().min(0),
-    })
-  ),
-});
 
 router.get('/:productId', async (req: AuthRequest, res) => {
   try {
@@ -98,8 +87,9 @@ router.get('/:productId', async (req: AuthRequest, res) => {
         { productId, salesHistory },
         { signal: controller.signal }
       );
-    } catch (err: any) {
-      if (err.name === 'AbortError') {
+    } catch (err: unknown) {
+      const error = err as Error;
+      if (error.name === 'AbortError') {
         return res.status(503).json({ error: 'ML service timeout' });
       }
       return res.status(503).json({ error: 'ML service unavailable' });
@@ -125,7 +115,7 @@ router.get('/:productId', async (req: AuthRequest, res) => {
     });
 
     res.json({ predictions });
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: 'Invalid forecast data' });
     }

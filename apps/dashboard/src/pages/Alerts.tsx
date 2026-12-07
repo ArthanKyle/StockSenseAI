@@ -6,7 +6,16 @@ import '../styles/Alerts.css';
 
 export default function Alerts() {
   const { token } = useAuthStore();
-  const [alerts, setAlerts] = useState<any[]>([]);
+  interface Alert {
+    id: string;
+    type: string;
+    message: string;
+    severity: string;
+    isRead: boolean;
+    createdAt: string;
+  }
+
+  const [alerts, setAlerts] = useState<Alert[]>([]);
 
   useEffect(() => {
     axios

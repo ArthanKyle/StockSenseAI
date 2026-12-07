@@ -5,7 +5,18 @@ import '../styles/Products.css';
 
 export default function Products() {
   const { token } = useAuthStore();
-  const [products, setProducts] = useState<any[]>([]);
+  interface Product {
+    id: string;
+    name: string;
+    sku: string;
+    category: string;
+    currentStock: number;
+    lowStockThreshold: number;
+    unitPrice: number;
+    costPrice: number;
+  }
+
+  const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     axios

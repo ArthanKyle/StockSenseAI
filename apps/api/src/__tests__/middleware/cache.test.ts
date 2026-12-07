@@ -14,31 +14,32 @@ vi.mock('../../lib/redis.js', () => ({
 }));
 
 describe('cache middleware', () => {
-  const mockRequest = (method: string, path: string, businessId: string, query: any = {}) => {
-    const req: any = {
+  const mockRequest = (method: string, path: string, businessId: string, query: Record<string, string> = {}) => {
+    const req = {
       method,
       path,
       query,
       user: { businessId },
-    };
+    } as Request;
     return req;
   };
 
   const mockResponse = () => {
-    const res: any = {};
-    res.json = vi.fn().mockReturnValue(res);
-    res.setHeader = vi.fn();
-    res.writableEnded = false;
+    const res = {
+      json: vi.fn().mockReturnThis(),
+      setHeader: vi.fn(),
+      writableEnded: false,
+    } as unknown as Response;
     return res;
   };
 
-  const mockNext = vi.fn();
+  const mockNext = vi.fn() as NextFunction;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (redisClient as any).get.mockClear();
-    (redisClient as any).setEx.mockClear();
-    (redisClient as any).del.mockClear();
+    (redisClient as vi.Mock).get.mockClear();
+    (redisClient as vi.Mock).setEx.mockClear();
+    (redisClient as vi.Mock).del.mockClear();
   });
 
   it('should skip cache for non-GET requests', async () => {
@@ -96,7 +97,7 @@ describe('cache middleware', () => {
     const res = mockResponse();
     res.writableEnded = false;
 
-    (redisClient as any).get.mockRejectedValue(new Error('Connection refused'));
+    (redisClient as vi.Mock).get.mockRejectedValue(new Error('Connection refused'));
 
     await cacheMiddleware(req, res, mockNext);
 
@@ -108,8 +109,8 @@ describe('cache middleware', () => {
     const res = mockResponse();
     res.writableEnded = false;
 
-    (redisClient as any).get.mockResolvedValue(null);
-    (redisClient as any).setEx.mockRejectedValue(new Error('Connection refused'));
+    (redisClient as vi.Mock).get.mockResolvedValue(null);
+    (redisClient as vi.Mock).setEx.mockRejectedValue(new Error('Connection refused'));
 
     await cacheMiddleware(req, res, mockNext);
 

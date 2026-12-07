@@ -18,8 +18,9 @@ router.post('/ask', async (req: AuthRequest, res) => {
     );
 
     res.json({ answer: response.data });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

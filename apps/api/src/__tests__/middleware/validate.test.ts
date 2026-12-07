@@ -3,11 +3,15 @@ import { validate } from '../../middleware/validate';
 import { z } from 'zod';
 import { Request, Response, NextFunction } from 'express';
 
-const mockRequest = (body: any) => ({ body } as Request);
+const mockRequest = (body: Record<string, unknown>, query: Record<string, string> = {}) => {
+  const req = { body, query } as unknown as Request;
+  return req;
+};
 const mockResponse = () => {
-  const res: any = {};
-  res.status = vi.fn().mockReturnValue(res);
-  res.json = vi.fn().mockReturnValue(res);
+  const res = {
+    status: vi.fn().mockReturnThis(),
+    json: vi.fn().mockReturnThis(),
+  } as unknown as Response;
   return res;
 };
 const mockNext = vi.fn() as NextFunction;
@@ -44,8 +48,7 @@ describe('validate middleware', () => {
       page: z.number().int().positive().optional(),
     });
 
-    const req = mockRequest({ page: 'invalid' }) as any;
-    req.query = { page: 'invalid' };
+    const req = mockRequest({}, { page: 'invalid' });
     const res = mockResponse();
 
     validate(schema, 'query')(req, res, mockNext);

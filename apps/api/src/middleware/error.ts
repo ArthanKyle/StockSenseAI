@@ -10,7 +10,7 @@ export function errorMiddleware(
   logger.error({ err, path: req.path, stack: err.stack }, 'Unhandled error');
 
   const isProduction = process.env.NODE_ENV === 'production';
-  const statusCode = (err as any).statusCode || 500;
+  const statusCode = (err as { statusCode?: number }).statusCode || 500;
   const message = isProduction
     ? 'Internal server error'
     : err.message || 'Internal server error';

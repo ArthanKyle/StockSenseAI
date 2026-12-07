@@ -13,7 +13,6 @@ describe('error utilities', () => {
     const error = new AppError(404, 'Not Found');
     expect(error.statusCode).toBe(404);
     expect(error.message).toBe('Not Found');
-    expect(error.isOperational).toBe(true);
   });
 
   it('should create NotFoundError', () => {

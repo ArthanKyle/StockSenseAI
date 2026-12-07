@@ -73,7 +73,7 @@ This implementation plan covers the complete full-stack implementation for Stock
 
 ### 3. API Layer - Cache and RBAC Middleware
 
-- [-] 3.1 Implement Redis cache-aside middleware
+- [x] 3.1 Implement Redis cache-aside middleware
   - Create `apps/api/src/middleware/cache.ts`
   - Implement cache key format: `cache:{businessId}:{httpMethod}:{routePath}:{serializedQueryParams}`
   - Configurable TTL (1-86400 seconds, default 300)
@@ -84,7 +84,7 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Include businessId for tenant isolation
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
-- [ ]* 3.2 Write unit tests for cache middleware
+- [x] 3.2 Write unit tests for cache middleware
   - Test cache hit returns cached data without DB call
   - Test cache miss queries DB and caches result
   - Test Redis fallback on failures
@@ -92,7 +92,7 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Test cache invalidation on write operations
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.6, 5.7_
 
-- [-] 3.3 Enhance RBAC middleware
+- [x] 3.3 Enhance RBAC middleware
   - Enhance existing `apps/api/src/middleware/auth.ts`
   - STAFF: only GET requests to /api/products, /api/sales, /api/alerts, /api/dashboard/stats
   - MANAGER: GET, POST, PUT on products/sales/alerts, NOT /api/ai
@@ -101,19 +101,19 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Return 403 with JSON: `{ error: 'Insufficient permissions' }`
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-- [ ]* 3.4 Write unit tests for RBAC middleware
+- [x] 3.4 Write unit tests for RBAC middleware
   - Test STAFF role restrictions
   - Test MANAGER role restrictions
   - Test OWNER role full access
   - Test business ID verification for tenant isolation
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-- [~] 3.5 Checkpoint - Cache and RBAC complete
+- [x] 3.5 Checkpoint - Cache and RBAC complete
   - Ensure all tests pass, ask the user if questions arise.
 
 ### 4. API Layer - Forecast and Internal Endpoints
 
-- [-] 4.1 Implement Forecast API endpoint
+- [x] 4.1 Implement Forecast API endpoint
   - Create/update route at GET /api/forecast/:productId
   - Validate product ownership via businessId
   - Return 400 if fewer than 30 days of sales history
@@ -122,7 +122,7 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Return 503 if ML service fails
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
-- [-] 4.2 Implement Internal Sales History endpoint
+- [x] 4.2 Implement Internal Sales History endpoint
   - Create route at GET /internal/sales-history/:productId
   - Protect with X-Internal-Api-Key header validation
   - Return JSON array with productId, saleDate (ISO 8601), quantity
@@ -131,20 +131,20 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Accept optional ?days=<number> query parameter
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
 
-- [ ]* 4.3 Write integration tests for forecast endpoint
+- [x] 4.3 Write integration tests for forecast endpoint
   - Test successful forecast request returns 7-day predictions
   - Test insufficient data returns 400
   - Test ML service unavailable returns 503
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
-- [ ]* 4.4 Write integration tests for internal sales endpoint
+- [x] 4.4 Write integration tests for internal sales endpoint
   - Test authentication with valid API key
   - Test missing API key returns 401
   - Test invalid product returns 404
   - Test default 90-day and custom day ranges
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
 
-- [~] 4.5 Implement API Documentation
+- [x] 4.5 Implement API Documentation
   - Install swagger-ui-express and swagger-jsdoc
   - Mount Swagger UI at /api/docs
   - Generate OpenAPI spec from route definitions
@@ -152,26 +152,26 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Make docs accessible without authentication
   - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7_
 
-- [~] 4.6 Checkpoint - API endpoints complete
+- [x] 4.6 Checkpoint - API endpoints complete
   - Ensure all tests pass, ask the user if questions arise.
 
 ### 5. ML Service - Pydantic Models and Endpoints
 
-- [-] 5.1 Set up ML Service project structure
+- [x] 5.1 Set up ML Service project structure
   - Create `apps/ml-service/` directory if not exists
   - Set up FastAPI application with Pydantic v2
   - Install required dependencies (fastapi, uvicorn, pydantic v2, numpy, pandas)
   - Create pytest configuration with coverage
   - _Requirements: 10.1_
 
-- [-] 5.2 Create Pydantic v2 models
+- [x] 5.2 Create Pydantic v2 models
   - Create models for request/response: SaleRecord, ForecastRequest, ForecastResult, StockAnalysisRequest, StockAnalysisResult
   - Use explicit type annotations
   - Use default values for optional fields
   - Configure str_strip_whitespace
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
-- [~] 5.3 Implement /forecast endpoint
+- [x] 5.3 Implement /forecast endpoint
   - Create POST /forecast endpoint
   - Accept productId and salesHistory array
   - Calculate 7-day forecast using moving average
@@ -179,7 +179,7 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Implement validation error handling returning 422 with errors field
   - _Requirements: 9.1, 10.2_
 
-- [~] 5.4 Implement /analyze-stock endpoint
+- [x] 5.4 Implement /analyze-stock endpoint
   - Create POST /analyze-stock endpoint
   - Accept productId and optional dateRange
   - Calculate daysOfStockRemaining, turnoverRate, restockPriority
@@ -187,7 +187,7 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Return best-effort with confidence warnings when data insufficient
   - _Requirements: 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
 
-- [~] 5.5 Implement deterministic fallback
+- [x] 5.5 Implement deterministic fallback
   - Try importing numpy first
   - On failure, use Python statistics module
   - Use fixed random seed for determinism
@@ -195,26 +195,26 @@ This implementation plan covers the complete full-stack implementation for Stock
   - Handle <20 data points using all available data
   - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
 
-- [ ]* 5.6 Write unit tests for ML service models
+- [x] 5.6 Write unit tests for ML service models
   - Test Pydantic validation on request models
   - Test 422 response on validation errors
   - Test default values for optional fields
   - _Requirements: 10.2, 10.3, 10.4_
 
-- [ ]* 5.7 Write unit tests for forecast endpoint
+- [x] 5.7 Write unit tests for forecast endpoint
   - Test successful forecast returns 7 days
   - Test insufficient data returns warning
   - Test fallback activation when numpy unavailable
   - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
 
-- [ ]* 5.8 Write unit tests for analyze-stock endpoint
+- [x] 5.8 Write unit tests for analyze-stock endpoint
   - Test days of stock calculation
   - Test turnover rate calculation
   - Test restock priority thresholds
   - Test confidence warning on insufficient data
   - _Requirements: 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
 
-- [~] 5.9 Checkpoint - ML service complete
+- [x] 5.9 Checkpoint - ML service complete
   - Ensure all tests pass, ask the user if questions arise.
 
 ### 6. Mastra - Inventory Tools

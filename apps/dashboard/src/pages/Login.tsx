@@ -26,8 +26,9 @@ export default function Login() {
 
       setAuth(data.token, data.user);
       navigate('/dashboard');
-    } catch (err: any) {
-      setError(err.response?.data?.error || 'Login failed. Please check your credentials.');
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { error?: string } } };
+      setError(error.response?.data?.error || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }

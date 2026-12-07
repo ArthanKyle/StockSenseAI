@@ -6,7 +6,14 @@ import '../styles/Dashboard.css';
 
 export default function Dashboard() {
   const { token } = useAuthStore();
-  const [stats, setStats] = useState<any>(null);
+  interface Stats {
+    totalProducts: number;
+    lowStockCount: number;
+    totalRevenue: number;
+    recentSalesData: Array<{ totalAmount: number; createdAt: string }>;
+  }
+
+  const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
     axios

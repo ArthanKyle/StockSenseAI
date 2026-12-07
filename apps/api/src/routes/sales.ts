@@ -55,8 +55,9 @@ router.post('/', async (req: AuthRequest, res) => {
     });
 
     res.status(201).json(sale);
-  } catch (error: any) {
-    res.status(400).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -70,8 +71,9 @@ router.get('/', async (req: AuthRequest, res) => {
     });
 
     res.json(sales);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

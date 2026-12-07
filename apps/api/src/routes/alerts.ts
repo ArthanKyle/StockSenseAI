@@ -23,8 +23,9 @@ router.get('/', async (req: AuthRequest, res) => {
 
     await redisClient.setEx(cacheKey, 60, JSON.stringify(alerts));
     res.json(alerts);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 
@@ -37,8 +38,9 @@ router.patch('/:id/read', async (req: AuthRequest, res) => {
 
     await redisClient.del(`alerts:${req.user!.businessId}`);
     res.json({ message: 'Alert marked as read' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

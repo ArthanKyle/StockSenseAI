@@ -15,24 +15,25 @@ vi.mock('../../lib/prisma.js', () => ({
 
 describe('RBAC middleware', () => {
   const mockRequest = (role: 'OWNER' | 'MANAGER' | 'STAFF', businessId: string) => {
-    const req: any = {
+    const req = {
       method: 'GET',
       path: '/api/products',
       headers: {},
       params: { businessId },
       body: { businessId },
-    };
+    } as Request;
     return req;
   };
 
   const mockResponse = () => {
-    const res: any = {};
-    res.status = vi.fn().mockReturnValue(res);
-    res.json = vi.fn().mockReturnValue(res);
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn().mockReturnThis(),
+    } as unknown as Response;
     return res;
   };
 
-  const mockNext = vi.fn();
+  const mockNext = vi.fn() as NextFunction;
 
   const validToken = jwt.sign(
     { id: 'user-123', businessId: 'business-123', role: 'OWNER' },
@@ -49,7 +50,7 @@ describe('RBAC middleware', () => {
   describe('authenticate', () => {
     it('should return 401 if no token provided', () => {
       const req = mockRequest('OWNER', 'business-123');
-      delete req.headers.authorization;
+      delete (req.headers as any).authorization;
       const res = mockResponse();
 
       authenticate(req, res, mockNext);
@@ -60,7 +61,7 @@ describe('RBAC middleware', () => {
 
     it('should return 401 for invalid token', () => {
       const req = mockRequest('OWNER', 'business-123');
-      req.headers.authorization = 'Bearer invalid-token';
+      (req.headers as any).authorization = 'Bearer invalid-token';
       const res = mockResponse();
 
       authenticate(req, res, mockNext);
@@ -71,7 +72,7 @@ describe('RBAC middleware', () => {
 
     it('should set user on request and call next for valid token', () => {
       const req = mockRequest('OWNER', 'business-123');
-      req.headers.authorization = `Bearer ${validToken}`;
+      (req.headers as any).authorization = `Bearer ${validToken}`;
       const res = mockResponse();
 
       authenticate(req, res, mockNext);
@@ -84,7 +85,7 @@ describe('RBAC middleware', () => {
 
   describe('authorize', () => {
     it('should return 403 for unauthorized roles', () => {
-      const req = mockRequest('STAFF', 'business-123');
+      const req = mockRequest('STAFF', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'STAFF' };
       const res = mockResponse();
 
@@ -95,7 +96,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow OWNER role', async () => {
-      const req = mockRequest('OWNER', 'business-123');
+      const req = mockRequest('OWNER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'OWNER' };
       const res = mockResponse();
 
@@ -105,7 +106,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER role', async () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       const res = mockResponse();
 
@@ -117,7 +118,7 @@ describe('RBAC middleware', () => {
 
   describe('authorizeForEndpoint', () => {
     it('should allow STAFF only on GET to read-only endpoints', () => {
-      const req = mockRequest('STAFF', 'business-123');
+      const req = mockRequest('STAFF', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'STAFF' };
       req.method = 'GET';
       const res = mockResponse();
@@ -128,7 +129,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should deny STAFF on POST to read-only endpoints', () => {
-      const req = mockRequest('STAFF', 'business-123');
+      const req = mockRequest('STAFF', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'STAFF' };
       req.method = 'POST';
       const res = mockResponse();
@@ -139,7 +140,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should deny MANAGER on /api/ai endpoints', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.path = '/api/ai/ask';
       const res = mockResponse();
@@ -150,7 +151,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should deny MANAGER on /api/ai GET endpoints', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.path = '/api/ai/ask';
       req.method = 'GET';
@@ -162,7 +163,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on products endpoint (GET)', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'GET';
       req.path = '/api/products';
@@ -174,7 +175,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on products endpoint (POST)', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'POST';
       req.path = '/api/products';
@@ -186,7 +187,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on products endpoint (PUT)', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'PUT';
       req.path = '/api/products/123';
@@ -198,7 +199,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on DELETE products with matching businessId', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'DELETE';
       req.path = '/api/products/123';
@@ -210,7 +211,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on sales endpoint', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'GET';
       req.path = '/api/sales';
@@ -222,7 +223,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on alerts endpoint', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'GET';
       req.path = '/api/alerts';
@@ -234,7 +235,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow OWNER on any endpoint including AI', () => {
-      const req = mockRequest('OWNER', 'business-123');
+      const req = mockRequest('OWNER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'OWNER' };
       req.method = 'DELETE';
       req.path = '/api/ai/ask';
@@ -246,7 +247,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should allow MANAGER on dashboard stats with matching businessId', () => {
-      const req = mockRequest('MANAGER', 'business-123');
+      const req = mockRequest('MANAGER', 'business-123') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'GET';
       req.path = '/api/dashboard/stats';
@@ -258,7 +259,7 @@ describe('RBAC middleware', () => {
     });
 
     it('should deny MANAGER on dashboard stats with mismatched businessId', () => {
-      const req = mockRequest('MANAGER', 'business-456');
+      const req = mockRequest('MANAGER', 'business-456') as any;
       req.user = { id: 'user-123', businessId: 'business-123', role: 'MANAGER' };
       req.method = 'GET';
       req.path = '/api/dashboard/stats';

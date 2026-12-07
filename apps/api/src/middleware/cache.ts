@@ -3,8 +3,6 @@ import { redisClient } from '../lib/redis.js';
 import logger from '../lib/logger.js';
 
 const DEFAULT_TTL = 300; // 300 seconds (5 minutes)
-const MAX_FAILURES = 3;
-const TIMEOUT_MS = 2000;
 
 interface CacheContext {
   businessId: string;
@@ -73,7 +71,7 @@ export async function cacheMiddleware(
   }
 
   // Extract context
-  const user = (req as any).user;
+  const user = req.user as { businessId: string } | undefined;
   if (!user?.businessId) {
     next();
     return;
@@ -89,8 +87,7 @@ export async function cacheMiddleware(
   // Set cache headers
   res.setHeader('X-Cache-Status', 'Miss');
 
-  // Use an async function instead of async generator for simplicity
-  const result = await (async (): Promise<CacheResult<any>> => {
+  const result = await (async (): Promise<CacheResult<unknown>> => {
     const cacheKey = getCacheKey(context);
 
     // Try to get from cache
@@ -110,8 +107,8 @@ export async function cacheMiddleware(
     const originalJson = res.json.bind(res);
 
     // Wrap json to capture response
-    let responseBody: any = null;
-    res.json = (body: any) => {
+    let responseBody: unknown = null;
+    res.json = (body: unknown) => {
       responseBody = body;
       return originalJson(body);
     };
@@ -128,7 +125,7 @@ export async function cacheMiddleware(
       await redisClient.setEx(cacheKey, DEFAULT_TTL, JSON.stringify(responseBody));
       redisFailureCount = 0;
       logger.info({ cacheKey, ttl: DEFAULT_TTL }, 'Cache miss - stored in Redis');
-    } catch (err) {
+    } catch (err: unknown) {
       redisFailureCount++;
       logger.warn({ err, failures: redisFailureCount }, 'Redis cache write failed');
     }
@@ -144,11 +141,6 @@ export async function cacheMiddleware(
 
 export async function invalidateCache(businessId: string, path: string) {
   try {
-    // Invalidate cache for specific businessId and path patterns
-    const pattern = `cache:${businessId}:*:${path}:*`;
-    
-    // Redis SCAN is not available in node-redis, so we delete by exact keys
-    // For now, delete keys matching the pattern by iterating
     const keys = await redisClient.keys(`cache:${businessId}:*:${path}:*`);
     if (keys.length > 0) {
       await redisClient.del(keys);

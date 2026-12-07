@@ -5,7 +5,32 @@ import '../styles/Sales.css';
 
 export default function Sales() {
   const { token } = useAuthStore();
-  const [sales, setSales] = useState<any[]>([]);
+  interface SaleItem {
+    id: string;
+    productId: string;
+    quantity: number;
+    unitPrice: number;
+    product?: {
+      id: string;
+      name: string;
+    };
+  }
+
+  interface Sale {
+    id: string;
+    businessId: string;
+    userId: string;
+    totalAmount: number;
+    items: SaleItem[];
+    createdAt: string;
+    user?: {
+      id: string;
+      name: string;
+      email: string;
+    };
+  }
+
+  const [sales, setSales] = useState<Sale[]>([]);
 
   useEffect(() => {
     axios

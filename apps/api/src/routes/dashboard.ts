@@ -45,8 +45,9 @@ router.get('/stats', async (req: AuthRequest, res) => {
 
     await redisClient.setEx(cacheKey, 120, JSON.stringify(stats));
     res.json(stats);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(500).json({ error: err.message });
   }
 });
 

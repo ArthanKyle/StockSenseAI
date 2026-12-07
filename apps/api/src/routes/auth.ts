@@ -48,8 +48,9 @@ router.post('/register', async (req, res) => {
     );
 
     res.json({ token, user: { id: user.id, email: user.email, name: user.name, role: user.role } });
-  } catch (error: any) {
-    res.status(400).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -74,8 +75,9 @@ router.post('/login', async (req, res) => {
     );
 
     res.json({ token, user: { id: user.id, email: user.email, name: user.name, role: user.role } });
-  } catch (error: any) {
-    res.status(400).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    res.status(400).json({ error: err.message });
   }
 });
 
