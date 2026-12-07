@@ -4,7 +4,7 @@ import { Request, Response, NextFunction } from 'express';
 
 const mockRequest = {} as Request;
 const mockResponse = {} as Response;
-const mockNext = vi.fn() as unknown as NextFunction;
+const mockNext = vi.fn();
 
 describe('asyncHandler', () => {
   it('should wrap async function and call next on error', async () => {
