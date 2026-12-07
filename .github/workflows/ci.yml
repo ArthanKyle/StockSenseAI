@@ -24,18 +24,29 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            apps/api/package-lock.json
+            apps/dashboard/package-lock.json
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
+          cache-dependency-path: apps/ml-service/requirements.txt
 
       - name: Install Node dependencies
-        run: npm ci
+        run: |
+          npm ci || npm install
+          if [ -f apps/api/package.json ]; then (cd apps/api && (npm ci || npm install)); fi
+          if [ -f apps/dashboard/package.json ]; then (cd apps/dashboard && (npm ci || npm install)); fi
 
       - name: Install Python dependencies
-        run: pip install -r apps/ml-service/requirements.txt
+        run: |
+          if [ -f apps/ml-service/requirements.txt ]; then
+            pip install -r apps/ml-service/requirements.txt
+          fi
 
       - name: Run linter
         run: npm run lint
