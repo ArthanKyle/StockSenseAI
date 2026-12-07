@@ -12,6 +12,7 @@ testpaths = ["tests"]
 python_files = "test_*.py"
 python_functions = "test_*"
 addopts = "--tb=short -v"
+pythonpath = ["."]
 
 [tool.coverage.run]
 source = ["."]
