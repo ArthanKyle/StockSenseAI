@@ -1,17 +1,21 @@
 """Pydantic v2 models for ML Service requests and responses."""
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from datetime import datetime
 from typing import List, Optional, Literal
-
-# Configure Pydantic model
-class Config:
-    str_strip_whitespace = True
 
 
 class SaleRecord(BaseModel):
     """Single sales record with date and quantity."""
     date: datetime = Field(..., description="Sale date in ISO 8601 format")
     quantity: int = Field(..., ge=0, description="Quantity sold (non-negative integer)")
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def strip_date_whitespace(cls, v):
+        """Strip whitespace from date strings before parsing."""
+        if isinstance(v, str):
+            return v.strip()
+        return v
 
 
 class ForecastRequest(BaseModel):

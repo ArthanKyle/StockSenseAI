@@ -13,6 +13,7 @@ python_files = "test_*.py"
 python_functions = "test_*"
 addopts = "--tb=short -v"
 pythonpath = ["."]
+asyncio_mode = "auto"
 
 [tool.coverage.run]
 source = ["."]
