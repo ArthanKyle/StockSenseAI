@@ -1,5 +1,5 @@
-﻿import { describe, it, expect, vi } from "vitest";
-import type { Role } from "../config/navigation";
+﻿import { describe, it, expect } from 'vitest';
+import type { Role } from "../../config/navigation";
 
 describe("useNavigationVisibility", () => {
   const mockNavigationConfig = [
@@ -10,10 +10,10 @@ describe("useNavigationVisibility", () => {
   ];
 
   it("should return empty array when user is null", () => {
-    const user = null;
+    const user = null as { role: Role } | null;
     const visibleItems = mockNavigationConfig.filter((item) => {
       if (!user) return false;
-      return item.allowedRoles.includes(user.role as Role);
+      return item.allowedRoles.includes(user.role);
     });
 
     expect(visibleItems).toEqual([]);
