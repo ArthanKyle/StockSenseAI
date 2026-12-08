@@ -79,7 +79,7 @@ async def test_forecast_insufficient_data():
 
 @pytest.mark.asyncio
 async def test_forecast_empty_history():
-    """Test forecast with empty history returns 400."""
+    """Test forecast with empty history returns 422."""
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             "/forecast",
@@ -89,9 +89,10 @@ async def test_forecast_empty_history():
             },
         )
 
-    assert response.status_code == 400
+    assert response.status_code == 422
     data = response.json()
-    assert "detail" in data
+    assert "error" in data
+    assert "details" in data
 
 
 @pytest.mark.asyncio
