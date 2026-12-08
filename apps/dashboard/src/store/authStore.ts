@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { Role } from '@/config/navigation';
 
 interface User {
   id: string;
   email: string;
   name: string;
-  role: string;
+  role: Role;
 }
 
 interface AuthState {
