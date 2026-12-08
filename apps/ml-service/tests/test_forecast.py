@@ -1,13 +1,13 @@
 """Tests for /forecast endpoint."""
 import pytest
-from httpx import AsyncClient
+from httpx import AsyncClient, ASGITransport
 from main import app
 
 
 @pytest.mark.asyncio
 async def test_forecast_success():
     """Test successful forecast request."""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             "/forecast",
             json={
@@ -58,7 +58,7 @@ async def test_forecast_success():
 @pytest.mark.asyncio
 async def test_forecast_insufficient_data():
     """Test forecast with insufficient data (less than 30 days)."""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             "/forecast",
             json={
@@ -80,7 +80,7 @@ async def test_forecast_insufficient_data():
 @pytest.mark.asyncio
 async def test_forecast_empty_history():
     """Test forecast with empty history returns 400."""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             "/forecast",
             json={
@@ -97,7 +97,7 @@ async def test_forecast_empty_history():
 @pytest.mark.asyncio
 async def test_forecast_validation_error():
     """Test forecast with invalid data returns 422."""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             "/forecast",
             json={
