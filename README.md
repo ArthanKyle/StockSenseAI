@@ -1,6 +1,6 @@
 # 📊 StockSenseAI
 
-[![CI](https://github.com/your-org/stocksenseai/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/stocksenseai/actions/workflows/ci.yml)
+[![CI](https://github.com/ArthanKyle/StockSenseAI/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthanKyle/StockSenseAI/actions/workflows/ci.yml)
 
 AI-Powered Inventory Intelligence Platform for Small & Medium Businesses
 
@@ -72,7 +72,7 @@ StockSenseAI provides:
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React 19 + TypeScript 6
+- React 19 + TypeScript 5
 - Vite 6 (build tool)
 - Zustand 5 (state management)
 - Recharts (charts)
@@ -82,7 +82,7 @@ StockSenseAI provides:
 ### Backend
 - Node.js 22.13.0+
 - Express 4.21.2
-- TypeScript 6
+- TypeScript 5
 - Prisma 6 (ORM)
 - PostgreSQL 16
 - Redis 7
@@ -121,7 +121,7 @@ StockSenseAI/
 │   │   └── src/
 │   │       ├── pages/    # React pages
 │   │       ├── components/ # React components
-│   │       ├── store/    # Zustand stores
+│   │       ├── stores/   # Zustand stores
 │   │       ├── hooks/    # Custom hooks
 │   │       ├── config/   # Config files
 │   │       └── main.tsx
@@ -149,7 +149,7 @@ StockSenseAI/
 1. **Clone and Navigate**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/ArthanKyle/StockSenseAI.git
    cd StockSenseAI
    ```
 
@@ -187,7 +187,7 @@ StockSenseAI/
 
 ### Running the Application
 
-Open 4 terminals:
+You can launch all services automatically with `./start-dev.sh` (Linux/macOS) or `start-dev.bat` (Windows), or open 4 terminals manually:
 
 **Terminal 1: API Server**
 ```bash
@@ -321,7 +321,7 @@ See the [`docs/`](./docs/) folder for detailed documentation:
 
 ## 🔄 Development Workflow
 
-1. **Setup** → Follow [QUICKSTART.md](./QUICKSTART.md) or [SETUP.md](./SETUP.md)
+1. **Setup** → Follow the [Quick Start](#-quick-start) instructions above
 2. **Develop** → Make changes in the appropriate service
 3. **Test** → Run tests locally: `npm test`
 4. **Lint & Typecheck** → `npm run lint && npm run typecheck`
@@ -338,7 +338,7 @@ See the [`docs/`](./docs/) folder for detailed documentation:
 - Dashboard analytics
 - Background workers (alerts, forecasts)
 - ML forecasting service
-- Mastra AI agent (basic)
+- Mastra AI agent & inventory tools
 - Database schema (PostgreSQL + Prisma)
 - Redis caching
 - Rate limiting & CORS
@@ -363,8 +363,6 @@ See the [`docs/`](./docs/) folder for detailed documentation:
 **Current Status:** ✅ Development Ready
 
 **Production Readiness:** ⚠️ Needs Configuration
-
-See [`PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) for complete details.
 
 ## 🤝 Contributing
 
