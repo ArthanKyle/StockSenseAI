@@ -8,9 +8,17 @@ import {
   SensitiveDataFilter,
 } from '@mastra/observability';
 import { inventoryAnalystAgent } from './agents/inventory-agent.js';
+import { getInventoryStatus } from './tools/get-inventory-status.js';
+import { analyzeSlowMoving } from './tools/analyze-slow-moving.js';
+import { getRestockRecommendations } from './tools/get-restock-recommendations.js';
 
 export const mastra = new Mastra({
   agents: { inventoryAnalystAgent },
+  tools: {
+    getInventoryStatus,
+    analyzeSlowMoving,
+    getRestockRecommendations,
+  },
   storage: new LibSQLStore({
     id: 'mastra-storage',
     // stores observability, scores, ... into persistent file storage

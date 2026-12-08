@@ -1,5 +1,8 @@
 import { Agent } from '@mastra/core/agent';
 import { z } from 'zod';
+import { getInventoryStatus } from '../tools/get-inventory-status.js';
+import { analyzeSlowMoving } from '../tools/analyze-slow-moving.js';
+import { getRestockRecommendations } from '../tools/get-restock-recommendations.js';
 
 export const inventoryAnalystAgent = new Agent({
   id: 'inventory-analyst',
@@ -16,46 +19,8 @@ export const inventoryAnalystAgent = new Agent({
   Be concise, data-driven, and actionable in your responses. Always provide specific numbers and recommendations.`,
   model: 'openai/gpt-4o-mini',
   tools: {
-    getInventoryStatus: {
-      description: 'Get current inventory status for all products in the business',
-      parameters: z.object({
-        businessId: z.string().describe('The business ID to query'),
-      }),
-      execute: async ({ businessId }: { businessId: string }) => {
-        // In production, this would call the API
-        return {
-          message: 'Connect this tool to your API endpoint at /api/products',
-          businessId,
-        };
-      },
-    },
-    analyzeSlowMoving: {
-      description: "Analyze slow-moving products that haven't sold recently",
-      parameters: z.object({
-        businessId: z.string(),
-        days: z.number().default(30).describe('Number of days to look back'),
-      }),
-      execute: async ({ businessId, days }: { businessId: string; days?: number }) => {
-        return {
-          message: 'Connect this tool to analyze sales data',
-          businessId,
-          days,
-        };
-      },
-    },
-    getRestockRecommendations: {
-      description: 'Get AI-powered restock recommendations based on forecasts',
-      parameters: z.object({
-        businessId: z.string(),
-        productId: z.string().optional(),
-      }),
-      execute: async ({ businessId, productId }: { businessId: string; productId?: string }) => {
-        return {
-          message: 'Connect this tool to forecast service',
-          businessId,
-          productId,
-        };
-      },
-    },
+    getInventoryStatus,
+    analyzeSlowMoving,
+    getRestockRecommendations,
   },
 });
