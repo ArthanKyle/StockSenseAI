@@ -12,6 +12,7 @@ import {
   Target,
   Clock,
 } from 'lucide-react';
+import '../store/authStore'
 import '../styles/Landing.css';
 
 export function Landing() {
@@ -59,7 +60,7 @@ export function Landing() {
               <div className="landing-cta-buttons">
                 <Link to="/register">
                   <button className="btn btn-primary btn-lg btn-full">
-                    Start Free Trial
+                    Free for small teams
                     <ArrowRight />
                   </button>
                 </Link>
