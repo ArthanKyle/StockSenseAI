@@ -1,17 +1,20 @@
-# Dependencies
+# Dependencies - critical for monorepo builds
 node_modules
-.pnp
-.pnp.js
+**/node_modules
 
 # Testing
 coverage
 .nyc_output
+htmlcov
+.tox
+.nox
 
 # Build artifacts
-.dist
-.dist-ssr
-.build
-.mastra
+dist
+build
+**/dist
+**/build
+.mastra/output
 
 # Source control
 .git
@@ -20,6 +23,7 @@ coverage
 # Environment variables
 .env
 .env.local
+.env.*.local
 .env.development
 .env.test
 .env.production
@@ -28,6 +32,7 @@ coverage
 logs
 *.log
 npm-debug.log*
+pip-debug.log*
 
 # IDE
 .idea
@@ -52,6 +57,24 @@ docs
 .github
 .gitlab-ci.yml
 .travis.yml
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+.python-version
+
+# pytest
+.pytest_cache
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Vite
+.vite
+
+# Mastra
+.mastra.db
 
 # Misc
 cache

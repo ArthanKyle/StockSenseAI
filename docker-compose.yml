@@ -65,14 +65,14 @@ services:
       dockerfile: apps/api/Dockerfile
     container_name: stocksense-api
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
       - NODE_ENV=production
-      - PORT=5000
       - DATABASE_URL=postgresql://stocksense:stocksense123@postgres:5432/stocksense
       - REDIS_URL=redis://redis:6379
       - ML_SERVICE_URL=http://ml-service:8000
       - MASTRA_API_URL=http://mastra:4111
-      - JWT_SECRET=${JWT_SECRET:-your-secret-key-min-32-chars}
       - LOG_LEVEL=info
     ports:
       - "5000:5000"
@@ -83,8 +83,10 @@ services:
         condition: service_healthy
       ml-service:
         condition: service_healthy
+      mastra:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:5000/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:5000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -105,9 +107,9 @@ services:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
       interval: 30s
-      timeout: 10s
+      timeout: 3s
       retries: 3
       start_period: 10s
 
@@ -118,12 +120,14 @@ services:
       dockerfile: .mastra/Dockerfile
     container_name: stocksense-mastra
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
       - NODE_ENV=production
       - PORT=4111
       - DATABASE_URL=postgresql://stocksense:stocksense123@postgres:5432/stocksense
       - REDIS_URL=redis://redis:6379
-      - API_URL=http://api:5000
+      - INVENTORY_API_URL=http://api:5000
     ports:
       - "4111:4111"
     depends_on:

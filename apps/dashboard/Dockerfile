@@ -3,15 +3,20 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Copy package files
+# Copy root package files
 COPY package*.json ./
+
+# Copy dashboard package files
 COPY apps/dashboard/package*.json ./apps/dashboard/
 
-# Install dependencies
-RUN npm ci --prefix ./apps/dashboard
+# Install all dependencies at root first
+RUN npm install && npm cache clean --force
 
-# Copy source code
-COPY apps/dashboard ./apps/dashboard
+# Copy all source code
+COPY . .
+
+# Install dashboard dependencies
+RUN npm --prefix ./apps/dashboard install && npm cache clean --force
 
 # Build the application
 RUN npm --prefix ./apps/dashboard run build
@@ -24,19 +29,15 @@ WORKDIR /app
 # Copy nginx configuration
 COPY apps/dashboard/nginx.conf /etc/nginx/nginx.conf
 
-# Create non-root user
-RUN addgroup -g 1001 -S nginx && \
-    adduser -S nginx -u 1001 -G nginx
-
-# Copy built assets
+# Copy built assets (nginx user/group already exists in alpine)
 COPY --from=builder --chown=nginx:nginx /app/apps/dashboard/dist ./apps/dashboard/dist
 
 # Expose port
 EXPOSE 80
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget --quiet --tries=1 --spider http://localhost:80/health || exit 1
+# Health check - check if index.html is accessible (use 127.0.0.1 to avoid IPv6 issues)
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+    CMD wget --quiet --spider http://127.0.0.1:80/ || exit 1
 
 # Start nginx
 CMD ["nginx", "-g", "daemon off;"]
