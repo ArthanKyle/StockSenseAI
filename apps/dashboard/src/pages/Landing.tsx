@@ -12,10 +12,27 @@ import {
   Target,
   Clock,
 } from 'lucide-react';
-import '../store/authStore'
+import { useAuthStore } from '../store/authStore';
+import type { Role } from '@/config/navigation';
 import '../styles/Landing.css';
+import apiClient from '../lib/api-client';
 
 export function Landing() {
+  const { setAuth } = useAuthStore();
+
+  const handleViewDemo = async () => {
+    try {
+      const response = await apiClient.post<{ token: string; user: { id: string; email: string; name: string; role: Role } }>('/auth/login', {
+        email: 'demo@stocksense.ai',
+        password: 'DemoPassword123!',
+      });
+      setAuth(response.data.token, response.data.user);
+      window.location.href = '/dashboard';
+    } catch (error) {
+      window.location.href = '/login';
+    }
+  };
+
   return (
     <div className="landing-page">
       {/* Navigation */}
@@ -64,9 +81,9 @@ export function Landing() {
                     <ArrowRight />
                   </button>
                 </Link>
-                <Link to="/dashboard">
-                  <button className="btn btn-outline btn-lg btn-full">View Demo Dashboard</button>
-                </Link>
+                <button className="btn btn-outline btn-lg btn-full" onClick={handleViewDemo}>
+                  View Demo Dashboard
+                </button>
               </div>
               <div className="landing-trust-indicators">
                 <div className="landing-trust-item">
