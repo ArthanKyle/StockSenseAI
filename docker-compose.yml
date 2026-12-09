@@ -1,26 +1,29 @@
-version: '3.8'
-
 services:
+  # PostgreSQL database
   postgres:
     image: postgres:16-alpine
     container_name: stocksense-postgres
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: stocksense
+      POSTGRES_PASSWORD: stocksense123
+      POSTGRES_DB: stocksense
     ports:
-      - "5433:5432"
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U stocksense -d stocksense"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s
 
+  # Redis cache
   redis:
     image: redis:7-alpine
     container_name: stocksense-redis
+    restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
@@ -30,7 +33,107 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
+
+  # ML Service (Python/FastAPI)
+  ml-service:
+    build:
+      context: .
+      dockerfile: apps/ml-service/Dockerfile
+    container_name: stocksense-ml-service
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # API (Node.js/Express)
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: stocksense-api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DATABASE_URL=postgresql://stocksense:stocksense123@postgres:5432/stocksense
+      - REDIS_URL=redis://redis:6379
+      - ML_SERVICE_URL=http://ml-service:8000
+      - MASTRA_API_URL=http://mastra:4111
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key-min-32-chars}
+      - LOG_LEVEL=info
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Dashboard (React/Nginx)
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    container_name: stocksense-dashboard
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Mastra Studio (AI Agents)
+  mastra:
+    build:
+      context: .
+      dockerfile: .mastra/Dockerfile
+    container_name: stocksense-mastra
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=4111
+      - DATABASE_URL=postgresql://stocksense:stocksense123@postgres:5432/stocksense
+      - REDIS_URL=redis://redis:6379
+      - API_URL=http://api:5000
+    ports:
+      - "4111:4111"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 volumes:
   postgres_data:
+    name: stocksense-postgres-data
   redis_data:
+    name: stocksense-redis-data

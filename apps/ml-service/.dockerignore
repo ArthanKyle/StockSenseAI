@@ -1,0 +1,66 @@
+# Python cache
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+
+# Testing
+coverage
+htmlcov
+.tox
+.nox
+
+# Build artifacts
+build
+dist
+*.egg-info
+
+# Source control
+.git
+.gitignore
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+*.log
+pip-debug.log*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+docs
+*.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Misc
+cache
+temp
+.tmp

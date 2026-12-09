@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+
+# Testing
+coverage
+.nyc_output
+
+# Build artifacts
+dist
+.mastra
+
+# Source control
+.git
+.gitignore
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+docs
+*.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+prisma/migrations
+
+# Misc
+cache
+temp
+.tmp
