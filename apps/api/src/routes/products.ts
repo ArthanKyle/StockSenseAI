@@ -1,10 +1,10 @@
-import { Router } from 'express';
+import { Router, RequestHandler } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
-import { authenticate, AuthRequest } from '../middleware/auth.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate as RequestHandler);
 
 /**
  * @openapi
@@ -23,13 +23,18 @@ router.use(authenticate);
  *               items:
  *                 $ref: '#/components/schemas/Product'
  */
-router.get('/', async (req: AuthRequest, res) => {
+router.get('/', async (req, res) => {
   try {
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.status(400).json({ error: 'Business ID not found in token' });
+    }
+
     const products = await prisma.product.findMany({
-      where: { businessId: req.user!.businessId },
+      where: { businessId },
       orderBy: { createdAt: 'desc' },
     });
-    res.json(products);
+    res.json(products || []);
   } catch (error: unknown) {
     const err = error as Error;
     res.status(500).json({ error: err.message });
@@ -57,7 +62,7 @@ router.get('/', async (req: AuthRequest, res) => {
  *             schema:
  *               $ref: '#/components/schemas/Product'
  */
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', async (req, res) => {
   try {
     const productSchema = z.object({
       name: z.string(),
@@ -71,8 +76,13 @@ router.post('/', async (req: AuthRequest, res) => {
 
     const data = productSchema.parse(req.body);
 
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.status(400).json({ error: 'Business ID not found in token' });
+    }
+
     const product = await prisma.product.create({
-      data: { ...data, businessId: req.user!.businessId },
+      data: { ...data, businessId },
     });
 
     res.status(201).json(product);
@@ -105,7 +115,7 @@ router.post('/', async (req: AuthRequest, res) => {
  *       200:
  *         description: Product updated
  */
-router.put('/:id', async (req: AuthRequest, res) => {
+router.put('/:id', async (req, res) => {
   try {
     const productSchema = z.object({
       name: z.string().optional(),
@@ -119,8 +129,13 @@ router.put('/:id', async (req: AuthRequest, res) => {
 
     const data = productSchema.parse(req.body);
 
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.status(400).json({ error: 'Business ID not found in token' });
+    }
+
     const product = await prisma.product.update({
-      where: { id: String(req.params.id), businessId: req.user!.businessId },
+      where: { id: String(req.params.id), businessId },
       data,
     });
 
@@ -148,10 +163,15 @@ router.put('/:id', async (req: AuthRequest, res) => {
  *       200:
  *         description: Product deleted
  */
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', async (req, res) => {
   try {
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.status(400).json({ error: 'Business ID not found in token' });
+    }
+
     await prisma.product.delete({
-      where: { id: String(req.params.id), businessId: req.user!.businessId },
+      where: { id: String(req.params.id), businessId },
     });
 
     res.json({ message: 'Product deleted' });

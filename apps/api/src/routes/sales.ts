@@ -1,10 +1,10 @@
-import { Router } from 'express';
+import { Router, RequestHandler } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
-import { authenticate, AuthRequest } from '../middleware/auth.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate as RequestHandler);
 
 const saleSchema = z.object({
   items: z.array(
@@ -16,17 +16,24 @@ const saleSchema = z.object({
   ),
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', async (req, res) => {
   try {
     const { items } = saleSchema.parse(req.body);
+
+    const businessId = req.user?.businessId;
+    const userId = req.user?.id;
+
+    if (!businessId || !userId) {
+      return res.status(400).json({ error: 'User or business ID not found in token' });
+    }
 
     const totalAmount = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
 
     const sale = await prisma.$transaction(async (tx) => {
       const newSale = await tx.sale.create({
         data: {
-          businessId: req.user!.businessId,
-          userId: req.user!.id,
+          businessId,
+          userId,
           totalAmount,
           items: {
             create: items,
@@ -61,16 +68,21 @@ router.post('/', async (req: AuthRequest, res) => {
   }
 });
 
-router.get('/', async (req: AuthRequest, res) => {
+router.get('/', async (req, res) => {
   try {
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.json({ sales: [] });
+    }
+
     const sales = await prisma.sale.findMany({
-      where: { businessId: req.user!.businessId },
+      where: { businessId },
       include: { items: { include: { product: true } }, user: true },
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
 
-    res.json(sales);
+    res.json(sales || []);
   } catch (error: unknown) {
     const err = error as Error;
     res.status(500).json({ error: err.message });

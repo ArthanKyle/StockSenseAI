@@ -1,52 +1,53 @@
-﻿import { useState, useRef, useEffect } from "react";
-import apiClient from "../lib/api-client";
+﻿import { X, Send, MessageSquare, AlertCircle } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { useAuthStore } from "../store/authStore";
+import axios from "axios";
 
 interface Message {
   id: string;
   text: string;
-  isUser: boolean;
-  timestamp: string;
+  sender: "user" | "ai";
+  timestamp: Date;
 }
 
 interface AIChatPanelProps {
   isOpen: boolean;
-  onToggle: () => void;
+  onClose: () => void;
 }
 
-export function AIChatPanel({ isOpen, onToggle }: AIChatPanelProps) {
+export function AIChatPanel({ isOpen, onClose }: AIChatPanelProps) {
+  const { token } = useAuthStore();
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: "welcome",
-      text: "Hello! I am your inventory assistant. How can I help you today?",
-      isUser: false,
-      timestamp: new Date().toISOString(),
+      id: "1",
+      text: "Hello! I'm your StockSense AI assistant. How can I help you with your inventory today?",
+      sender: "ai",
+      timestamp: new Date(),
     },
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const MAX_CHARS = 1000;
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (isOpen) {
+      setError(null);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isOpen]);
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, error]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputValue.trim() || isLoading) return;
+  const handleSendMessage = async () => {
+    if (!inputValue.trim() || isLoading || !token) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
       text: inputValue,
-      isUser: true,
-      timestamp: new Date().toISOString(),
+      sender: "user",
+      timestamp: new Date(),
     };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -55,96 +56,129 @@ export function AIChatPanel({ isOpen, onToggle }: AIChatPanelProps) {
     setError(null);
 
     try {
-      const response = await apiClient.post<{ response: string }>("/ai/ask", {
-        question: inputValue,
-      });
+      const response = await axios.post(
+        "/api/ai/ask",
+        { question: inputValue },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 30000,
+        }
+      );
 
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: response.data.response,
-        isUser: false,
-        timestamp: new Date().toISOString(),
+        text: response.data.answer || "I couldn't process your request. Please try again.",
+        sender: "ai",
+        timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, aiMessage]);
     } catch (err) {
-      const isUnauthorized = err instanceof Error && (err as { response?: { status?: number } }).response?.status === 401;
-      if (isUnauthorized) {
-        window.location.href = "/login";
-        return;
-      }
       setError("Failed to get response. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!isOpen) {
-    return null;
-  }
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  if (!isOpen) return null;
 
   return (
-    <div className="ai-chat-panel">
-      <div className="ai-chat-header">
-        <h3>AI Assistant</h3>
-        <button className="ai-chat-toggle" onClick={onToggle}>
-          ✕
-        </button>
-      </div>
-      <div className="ai-chat-messages">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`ai-chat-message ${msg.isUser ? "ai-chat-message-user" : "ai-chat-message-ai"}`}
-          >
-            <span className="ai-chat-message-text">{msg.text}</span>
-            <span className="ai-chat-message-time">
-              {new Date(msg.timestamp).toLocaleTimeString()}
-            </span>
+    <div className="ai-chat-panel-overlay" onClick={onClose}>
+      <div
+        className="ai-chat-panel"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="AI Copilot"
+      >
+        <div className="ai-chat-header">
+          <div className="ai-chat-title">
+            <MessageSquare size={20} className="ai-chat-icon" />
+            <h2 className="ai-chat-heading">StockSense AI</h2>
           </div>
-        ))}
-        {isLoading && (
-          <div className="ai-chat-message ai-chat-message-ai ai-chat-message-loading">
-            <span className="spinner">Thinking...</span>
-          </div>
-        )}
-        {error && (
-          <div className="ai-chat-message ai-chat-message-error">
-            <span className="ai-chat-message-text">{error}</span>
-            <button className="ai-chat-retry" onClick={() => setError(null)}>
-              Retry
-            </button>
-          </div>
-        )}
-        <div ref={messagesEndRef} />
-      </div>
-      <form className="ai-chat-input-form" onSubmit={handleSubmit}>
-        <div className="ai-chat-input-container">
-          <input
-            ref={inputRef}
-            type="text"
+          <button onClick={onClose} className="ai-chat-close-btn">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="ai-chat-messages">
+          {messages.map((message) => (
+            <div
+              key={message.id}
+              className={`ai-message ai-message-${message.sender}`}
+            >
+              <div className="ai-message-content">
+                <p className="ai-message-text">{message.text}</p>
+                <time className="ai-message-time">
+                  {message.timestamp.toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </time>
+              </div>
+            </div>
+          ))}
+          {error && (
+            <div className="ai-message ai-message-error">
+              <div className="ai-message-content">
+                <div className="ai-message-error-content">
+                  <AlertCircle size={16} className="ai-message-error-icon" />
+                  <span className="ai-message-error-text">{error}</span>
+                </div>
+                <button
+                  onClick={handleSendMessage}
+                  className="ai-message-error-retry"
+                >
+                  Retry
+                </button>
+              </div>
+            </div>
+          )}
+          {isLoading && (
+            <div className="ai-message ai-message-ai ai-message-loading">
+              <div className="ai-message-content">
+                <div className="ai-message-loading-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        <div className="ai-chat-input-area">
+          <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask about your inventory..."
-            maxLength={MAX_CHARS}
+            onKeyPress={handleKeyPress}
+            placeholder="Ask about inventory, forecasts, or sales..."
             className="ai-chat-input"
-            disabled={isLoading}
+            rows={1}
+            maxLength={1000}
           />
-          <span className="ai-chat-char-counter">
-            {inputValue.length}/{MAX_CHARS}
-          </span>
+          <div className="ai-chat-input-actions">
+            <span className="ai-chat-char-count">
+              {inputValue.length}/1000
+            </span>
+            <button
+              onClick={handleSendMessage}
+              disabled={!inputValue.trim() || isLoading}
+              className="ai-chat-send-btn"
+            >
+              <Send size={18} />
+            </button>
+          </div>
         </div>
-        <button
-          type="submit"
-          className="ai-chat-send"
-          disabled={!inputValue.trim() || isLoading}
-        >
-          Send
-        </button>
-      </form>
+      </div>
     </div>
   );
 }
-
-export default AIChatPanel;
-

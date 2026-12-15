@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '../lib/prisma.js';
 
 const router = Router();
@@ -6,7 +6,7 @@ const router = Router();
 // Internal API key validation
 const INTERNAL_API_KEY = process.env.INTERNAL_API_KEY;
 
-router.use((req, res, next) => {
+router.use((req: Request, res: Response, next: NextFunction) => {
   const apiKey = req.headers['x-internal-api-key'] as string;
 
   if (!apiKey || apiKey !== INTERNAL_API_KEY) {

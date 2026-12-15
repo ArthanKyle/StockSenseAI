@@ -1,14 +1,19 @@
-import { Router } from 'express';
+import { Router, RequestHandler } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { redisClient } from '../lib/redis.js';
-import { authenticate, AuthRequest } from '../middleware/auth.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate as RequestHandler);
 
-router.get('/stats', async (req: AuthRequest, res) => {
+router.get('/stats', async (req, res) => {
   try {
-    const cacheKey = `dashboard:${req.user!.businessId}`;
+    const businessId = req.user?.businessId;
+    if (!businessId) {
+      return res.status(400).json({ error: 'Business ID not found in token' });
+    }
+
+    const cacheKey = `dashboard:${businessId}`;
     const cached = await redisClient.get(cacheKey);
 
     if (cached) {
@@ -16,20 +21,20 @@ router.get('/stats', async (req: AuthRequest, res) => {
     }
 
     const [totalProducts, lowStockCount, totalSales, recentSales] = await Promise.all([
-      prisma.product.count({ where: { businessId: req.user!.businessId } }),
+      prisma.product.count({ where: { businessId } }),
       prisma.product.count({
         where: {
-          businessId: req.user!.businessId,
+          businessId,
           currentStock: { lte: prisma.product.fields.lowStockThreshold },
         },
       }),
       prisma.sale.aggregate({
-        where: { businessId: req.user!.businessId },
+        where: { businessId },
         _sum: { totalAmount: true },
       }),
       prisma.sale.findMany({
         where: {
-          businessId: req.user!.businessId,
+          businessId,
           createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
         },
         select: { totalAmount: true, createdAt: true },

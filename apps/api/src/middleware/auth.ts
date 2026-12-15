@@ -2,9 +2,15 @@ import { Request, Response, NextFunction, RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../lib/prisma.js';
 
-export type AuthRequest = Request;
+export interface AuthRequest extends Request {
+  user?: {
+    id: string;
+    businessId: string;
+    role: 'OWNER' | 'MANAGER' | 'STAFF';
+  };
+}
 
-export const authenticate: RequestHandler = (req, res, next) => {
+export const authenticate = (req: Request, res: Response, next: NextFunction): void => {
   const token = req.headers.authorization?.split(' ')[1];
 
   if (!token) {
@@ -14,10 +20,10 @@ export const authenticate: RequestHandler = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { id: string; businessId: string; role: string };
-    req.user = decoded as {
-      id: string;
-      businessId: string;
-      role: 'OWNER' | 'MANAGER' | 'STAFF';
+    req.user = {
+      id: decoded.id,
+      businessId: decoded.businessId,
+      role: decoded.role as 'OWNER' | 'MANAGER' | 'STAFF',
     };
     next();
   } catch (error) {

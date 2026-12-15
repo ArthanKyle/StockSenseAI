@@ -15,6 +15,12 @@ export const navigationConfig: NavigationItem[] = [
     allowedRoles: ["OWNER", "MANAGER", "STAFF"],
   },
   {
+    path: "/forecasts",
+    label: "Forecasts",
+    icon: "LayoutDashboard",
+    allowedRoles: ["OWNER", "MANAGER", "STAFF"],
+  },
+  {
     path: "/products",
     label: "Products",
     icon: "Package",

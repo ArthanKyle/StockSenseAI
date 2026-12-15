@@ -17,7 +17,11 @@ export const inventoryAnalystAgent = new Agent({
   6. Help optimize stock levels to prevent overstock and stockouts
   
   Be concise, data-driven, and actionable in your responses. Always provide specific numbers and recommendations.`,
-  model: 'openai/gpt-4o-mini',
+  model: {
+    provider: 'google',
+    model: 'gemini-3.5-flash-lite',
+    apiKey: process.env.GOOGLE_API_KEY,
+  },
   tools: {
     getInventoryStatus,
     analyzeSlowMoving,

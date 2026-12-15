@@ -4,9 +4,11 @@ import { Landing } from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import Forecasts from './pages/Forecasts';
 import Products from './pages/Products';
 import Sales from './pages/Sales';
 import Alerts from './pages/Alerts';
+import Settings from './pages/Settings';
 import Layout from './components/Layout';
 
 function App() {
@@ -18,7 +20,6 @@ function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/register" element={token ? <Navigate to="/dashboard" /> : <Register />} />
       <Route path="/login" element={token ? <Navigate to="/dashboard" /> : <Login />} />
-      <Route path="/register" element={token ? <Navigate to="/dashboard" /> : <Register />} />
 
       {/* Protected routes */}
       <Route
@@ -27,6 +28,18 @@ function App() {
           token ? (
             <Layout>
               <Dashboard />
+            </Layout>
+          ) : (
+            <Navigate to="/login" />
+          )
+        }
+      />
+      <Route
+        path="/forecasts"
+        element={
+          token ? (
+            <Layout>
+              <Forecasts />
             </Layout>
           ) : (
             <Navigate to="/login" />
@@ -63,6 +76,18 @@ function App() {
           token ? (
             <Layout>
               <Alerts />
+            </Layout>
+          ) : (
+            <Navigate to="/login" />
+          )
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          token ? (
+            <Layout>
+              <Settings />
             </Layout>
           ) : (
             <Navigate to="/login" />
